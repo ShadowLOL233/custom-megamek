@@ -23,7 +23,10 @@ Quick index — jump to a section instead of scanning the whole file.
 - **Section 9 — OS Modular Electronics: BCS & CCS** [active/DESIGN]: two systems — **BCS** (Battle Computer System: info/command/EW, Tacticon B-2500 lineage, modular track + Advance specialized cores C-X280/Raven/G-X100) and **CCS** (Combat Computer System: single-mech fire control, C-2500 core + weapon-type modules + Composite). Dissolves canon AES⊥TC / AES⊥MASC / standalone-C3 into a modular ecosystem balanced by a two-core tonnage tax. **§9.6** adds a C3-network target-designator sub-family (Kestrel / Shrike / Lodestar).
 - **OS missile munitions + range redesign (2026-07-31):** SRM/LRM/MRM special munitions **✅ done**; the SRM/MRM/LRM range-specialization triad (MRM medium -1 / LRM long -1) **✅ done**. Detail under "⭐ Development priority" below.
 - **Section 11 — OS Actuator & Motive Systems (AES-I & AMS-I)** [design, not coded]: Improve-tier AMS-I (vehicle, −2 motive-crit, lighter) + a reconceived Mek-only AES-I (mobility/handling: −1 to-hit when run/jump, offsets Hardened/Modular Armor MP penalties; no TC/BCS/CCS/MASC exclusion).
-- **Section 12 — 集束激光系 + 高能激光系 modular architecture** [design 2026-11-08, refined 2026-11-13, not coded]: splits the former "异种集束激光系" into two independent tech lines. Base Binary/Trinary (Resonance stripped) + 3 optional modules (RM / LEM / LEC, all 2t/2c, RM ⊥ LEM). **Hyper Laser repositioned as 3-variant Experimental anti-Ascended coordination weapon** (ER base / EXR extended-range / Heavy close-punch, lineage changed from "naval micro-ization" to "Binary + Heavy hybrid"), each with mandatory HSM + C-2500 components, and **BCS network-activated precision** (not inherent; ER −1 all brackets / EXR Long −1 Ext −2 / Heavy Short −2 Med −1). ER Binary/Trinary deleted; Hyper PPC deferred to a separate "Heavy PPC super-heavy evolution" batch. Supersedes 2026-11-07 PLM/ACJ designs (both superseded/废弃).
+- **Section 12 — 集束激光系 + 高能激光系 modular architecture** [design 2026-11-08, refined 2026-11-13, §12.6-12.8 resolved 2026-11-17, not coded]: splits the former "异种集束激光系" into two independent tech lines. Base Binary/Trinary (Resonance stripped) + 3 optional modules (RM / LEM / LEC, all 2t/2c, RM ⊥ LEM). **Hyper Laser repositioned as 3-variant Experimental anti-Ascended coordination weapon** (ER base / EXR extended-range / Heavy close-punch, lineage changed from "naval micro-ization" to "Binary + Heavy hybrid"), each with mandatory HSM + C-2500 components, and **BCS network-activated precision** (not inherent; ER −1 all brackets / EXR Long −1 Ext −2 / Heavy Short −2 Med −1). ER Binary/Trinary deleted; Hyper PPC deferred to a separate "Heavy PPC super-heavy evolution" batch. Supersedes 2026-11-07 PLM/ACJ designs (both superseded/废弃). §12.6 resolves 4 implementation questions (Artemis / PPC Capacitor precedent); §12.7 lists 7 implementation touchpoints.
+- **Section 13 — MML Validation UI enhancement** [design 2026-11-17, not coded]: extend the current single "unit invalid" label into **per-Critical-Slot red highlighting + tooltip** for illegal components. Phase A is a **P0 prerequisite for §12 playtesting** (all linking-dependent OS components would otherwise fail silently). Phase B adds MechWarrior-style weapon subcolor (Energy/Ballistic/Missile/Physical); Phase C (right-click repair) deferred.
+- **Section 14 — Laser Family Rework** [design 2026-11-17, not coded]: 6-block overhaul of OS lasers. (a) Heavy/Heavy Pulse 两族分化,Heavy Pulse 加 UAC-style 双发;(b) ER Pulse / EXR Pulse 严格对标 Clan Pulse / Clan ER Pulse 射程;(c) EXR Laser 新家族,超越 Clan ER L 代价 2× 吨位/3× crit,不含 Heavy/VSP 变体;(d) VSP 单件 Enhanced + 新模组 VSPFMC(BCS+CCS gated);(e) Scattered 激光 ⇒ 弃置转 Plasma 预研(见 `OS_SHELVED_IDEAS.md`);(f) BV 乘数 Heavy Pulse 双发 ×1.30 对齐 UAC。**完整草案见 `OS_LASER_REWORK_DRAFT.md`**,落实后快照见 `OS_WEAPONS_POST_REWORK_SNAPSHOT.md`。
+- **Section 15 — Introductory 武器 Obsolete 批次** [design 2026-11-17, not coded]: 内战前(2786 前)量产的 IS 武器全部归 SL=INTRO + extinct=2885。现有 10 件 + 新建 12 件(Flamer / Pulse 3 / LRM 4 / SRM 3 / Narc / Artemis IV) = **22 件 Intro 清单**。Plasma Cannon 移出 Intro 升 Improve。Intro→Improve 15 年 gap(2885-2900)保留作叙事性紧张期。
 
 Shelved ideas are parked in **[OS_SHELVED_IDEAS.md](OS_SHELVED_IDEAS.md)**. Splitting this plan into
 per-topic files (weapons / units / equipment) is **deferred** until it grows further.
@@ -1345,6 +1348,7 @@ WSC analysis summary (期望伤 adjusted for BCS activation +~20%):
 
 | Phase | Scope | Est. complexity |
 |---|---|---|
+| **P0** (prerequisite) | **MML Validation UI Phase A** — invalid Critical Slots highlighted red + tooltip explains error (see §13). Without this UX, every linking-dependent OS component below (RM/LEM/LEC/HSM/C-2500) will produce silent "unit invalid" errors that are impossible to diagnose. Doubles as vanilla QoL (unlinked Artemis, missing C3, ammo-without-launcher all become visible) | Low-Medium |
 | **P1** | New 3 MiscType modules + flags (`F_OS_LASER_RESONANCE` / `F_OS_LASER_EM_MODULATOR` / `F_OS_LASER_ENERGY_CAPACITOR`); mount constraints | Medium |
 | **P2** | Binary/Trinary handler: strip Resonance from base, add mount-based trigger (fires ×1.30/1.50 only if host weapon has RM mounted) | Medium |
 | **P3** | LEM handler (bypasses `TWDamageManager` reduction map for RM-flagged attacks); LEC handler (charge state, extends PPCCapacitorHandler pattern) | Medium-high |
@@ -1356,18 +1360,50 @@ WSC analysis summary (期望伤 adjusted for BCS activation +~20%):
 | **P4e** | `equipmentmessages.properties` info updates: new "Binary + Heavy hybrid anti-Ascended" narrative text for all 3 Hyper Laser variants + HSM | Low |
 | **P5** | Delete `OSERBinaryLaserSystem` / `OSERTrinaryLaserSystem`; register `addLookupName` for save-compat; compile + MML lint + playtest | Low |
 
-### 12.6 Open implementation questions (defer until P1 planned)
+### 12.6 Resolved implementation decisions (2026-11-17)
 
-- **Mandatory component gate**: enforce in `TestMek` construction (illegal design) or at firing time (soft lockout)?
-  Recommend construction-time — if you can't fire it, you shouldn't be able to field it.
-- **LEC charge state persistence**: canon PPC Capacitor state is per-game-round; LEC should match.
-- **RM trigger detection**: cheapest path is `weapon.getLinkedBy()` or mount adjacency check. Confirm what the
-  existing Artemis / TC linking uses as precedent.
-- **BV bookkeeping for modular weapons**: when a module is attached, add module's BV contribution + optionally
-  multiplier on weapon base BV. LEM should apply BV ×1.15 on the weapon (per `OS_WEAPONS_VALUES_AND_MECHANICS.md`
-  §2.2). RM and LEC add flat module BV only.
+Four previously-open questions resolved in a joint design session; all align with existing Artemis / PPC
+Capacitor precedent, so no new mechanics are invented.
 
-### 12.7 Relationship to other OS systems
+- **Q1 ✅ Mandatory component gate → construction-time** (`TestMek.correctCriticals`), mirroring Artemis's
+  one-to-one linking enforcement pattern (`TestEntity.java:1985-2006`). If a design can't fire the weapon, it
+  shouldn't be able to field it. **Coupled decision**: pair this gate with **MML Validation UI Phase A**
+  (new §13) so illegal components are *visibly flagged* in the Critical Slots view, not just reported as a
+  single "invalid" label at the status bar. §13 Phase A is a prerequisite for §12 playtesting.
+- **Q2 ✅ LEC charge state → reuse PPC Capacitor model**. `Mounted.chargeState` (`ChargeLevel` three-state) +
+  new `MODE_LEC_CHARGED` mode string + `newRound` tick, all mirroring `PPCCapacitorHandler` / Bombast Laser
+  precedent in `Mounted.java:121 / :447-450 / :2365-2377`. LEC handler extends `PPCCapacitorHandler` pattern.
+- **Q3 ✅ RM trigger detection → `weapon.getLinkedBy()` one-to-one linking (Artemis pattern)**. Investigation
+  complete; 7 implementation touchpoints identified, all with Artemis precedent (see §12.8). **Sub-decision**:
+  tag Binary/Trinary with a new weapon flag `F_OS_LASER_RESONANCE_COMPATIBLE` rather than hard-coding the two
+  classes in RM's linkable predicate — future-proof for additional 集束激光系 weapons.
+- **Q4 ✅ Modular BV bookkeeping** (details in `OS_WEAPONS_VALUES_AND_MECHANICS.md` §2.1-§2.3):
+  - **RM**: flat **+80 BV** on the system (uniform-distribution bonus — only ~60% of targets have standard
+    armor, so lump-sum pricing reflects conditional expectation; `BVCalculator.java:863-878` has the Artemis
+    flat-branch precedent)
+  - **LEM**: weapon BV **×1.15** multiplier + flat **+30 BV** module cost (rare-but-decisive bonus against
+    special armor; multiplier captures the "wins engagement vs elite target" asymmetry, analogous to Artemis's
+    ×1.20 multiplier but scaled down because LEM only triggers against ~30% of targets)
+  - **LEC**: flat **+60 BV** (periodic bonus, expected ~5 charged shots over a 10-turn fight → ~+25 cumulative
+    damage, worth ~+15% of base weapon BV; explosion risk not deducted, consistent with canon Gauss / ammo BV
+    treatment)
+
+### 12.7 Implementation touchpoint checklist (RM/LEM/LEC; 7 layers, all Artemis precedent)
+
+Per Q3 investigation, every linking layer needed by RM/LEM/LEC already has an Artemis equivalent to mirror.
+Listed in dependency order (don't code touchpoint N before N-1 is in place):
+
+| # | Layer | File:line (Artemis precedent) | RM/LEM/LEC-specific work |
+|---|---|---|---|
+| 1 | **Definition** | `MiscType.java` (`createArtemis` family) | New `F_OS_LASER_RESONANCE` / `F_OS_LASER_EM_MODULATOR` / `F_OS_LASER_ENERGY_CAPACITOR` flags + `createOSResonanceModule/EMModulator/EnergyCapacitor` constructors. Also: new weapon flag `F_OS_LASER_RESONANCE_COMPATIBLE` on Binary/Trinary |
+| 2 | **MTF load** | `MekFileParser.java:372-531` (7 linkable-flag branches) | Add 1-3 branches: scan unlinked 集束 lasers (`F_OS_LASER_RESONANCE_COMPATIBLE`) + linkable RM/LEM/LEC MiscTypes, call `mWeapon.setLinked(mount)` |
+| 3 | **BLK save/load** | `BLKFile.java:418, :1043, :1102` | Generic to all linking — **no change needed** |
+| 4 | **BV calculation** | `BVCalculator.java:863-878` (Artemis flag branches) | Add 3 branches: RM → flat +80; LEM → weapon ×1.15 + flat +30; LEC → flat +60 |
+| 5 | **Firing handler** | `PPCHandler.java` + new `OSBinaryLaserHandler` / `OSTrinaryLaserHandler` | Query `weapon.getLinkedBy()` for RM/LEM flags; apply Resonance ×1.30/×1.50 vs standard armor only (RM); bypass special-armor reduction map (LEM); +5 damage if `ChargeLevel.CHARGED` (LEC) |
+| 6 | **Construction validation** | `TestEntity.java:1985-2006` (Artemis pairing) | New checks: RM/LEM/LEC must be same location as linked weapon; RM ⊥ LEM (one weapon's linkedBy chain can't contain both flags); Hyper Laser variant without HSM + C-2500 → illegal |
+| 7 | **MML UI** | `CritCellUtil.java:105-126` (type-based coloring) | Covered by §13 Phase A — invalid cells highlighted red + tooltip explains error |
+
+### 12.8 Relationship to other OS systems
 
 - **CCS (§9.2)**: Hyper Laser's mandatory C-2500 core + optional Energy FCM module exercises the existing CCS
   infrastructure. No new CCS work needed; just adds Hyper Laser to the list of weapons that can host an
@@ -1377,3 +1413,149 @@ WSC analysis summary (期望伤 adjusted for BCS activation +~20%):
   (enforced at `TestMek` construction).
 - **PLM / ACJ**: **DELETED from plan**. Any historical references in this plan doc or in `OS_WEAPONS_VALUES_AND_MECHANICS.md`
   should treat them as superseded (not implemented in code).
+
+---
+
+## 13. MML Validation UI enhancement (added 2026-11-17, design only, no code)
+
+**Driver**: §12 Hyper Laser + 集束 lasers introduce five linking-dependent modular components (HSM /
+C-2500 / RM / LEM / LEC). Current MML validation fires a single "unit invalid" label at the StatusBar
+(`StatusBar.java:232`: `invalid.setVisible(!testEntity.correctEntity(sb))`) with no per-component
+granularity — players can't tell *which* slot is broken. Without per-cell feedback, the §12
+construction-time gates (Q1 in §12.6) will produce silent failures. Fixing this UX is a **P0
+prerequisite** for §12 playtesting; it also doubles as a vanilla QoL improvement (unlinked Artemis,
+ammo-without-launcher, missing C3 slaves all become visible).
+
+### 13.1 Current state
+
+- **Single-label validation**: `StatusBar.java:232` toggles one "invalid" label visibility; the
+  `correctEntity(sb)` error buffer is discarded after the boolean check
+- **Color infrastructure present**: `CritCellUtil.formatCell` (`:105-126`) already applies per-type
+  background colors via `CConfig.GUI_COLOR_*` keys. 5 existing categories (empty / weapon / ammo /
+  non-hittable / equipment), all user-configurable via `CConfig`
+- **Error source**: `TestEntity.correctEntity(StringBuffer)` writes line-by-line errors; many of them
+  already name specific equipment ("Artemis IV FCS must be in the same location as the weapon.")
+
+### 13.2 Phase A — Invalid 红框 (P0 prerequisite for §12 playtesting)
+
+| Scope | File | Change |
+|---|---|---|
+| New color key | `CConfig.java` | Add `GUI_COLOR_INVALID` (default red `#E53935`) |
+| Error parse | `StatusBar.java` or new helper | Parse `testEntity.correctEntity(sb)` output into `Map<Mounted, String>` (component → error message); needs stable error-line format or per-component API extension in `TestEntity` |
+| Per-cell color | `CritCellUtil.formatCell` signature | Add `Set<Mounted> invalidMounts` + `Map<Mounted, String> errors` params; if `invalidMounts.contains(mounted)` → override background with `GUI_COLOR_INVALID`, add error to tooltip |
+| Refresh wiring | MekLab tabs (`BMBuildTab` etc.) | Trigger re-paint of Critical Slots lists on `refresh()` |
+
+**Open sub-question**: `TestEntity.correctEntity` outputs plain strings, not `Mounted` references. Two
+paths: (a) regex-parse the error messages to identify components (fragile), (b) add a parallel API
+`correctEntityDetailed(List<ValidationFinding>)` where `ValidationFinding = (Mounted target, String
+severity, String message)` — more work but idiomatic. Recommend (b).
+
+### 13.3 Phase B — MechWarrior-style weapon subcolor
+
+Split the single `GUI_COLOR_WEAPONS` into 4 subcategories, matching the MW PC series / HBS BattleTech
+color conventions:
+
+| Subcategory | Default (configurable) | WeaponType dispatch |
+|---|---|---|
+| `GUI_COLOR_WEAPON_ENERGY` | Cyan-blue `#4FA8D8` | Laser / PPC / Flamer / Plasma Cannon |
+| `GUI_COLOR_WEAPON_BALLISTIC` | Orange-gold `#E89B3F` | AC / Gauss / MG / HVAC |
+| `GUI_COLOR_WEAPON_MISSILE` | Dark red `#C04F4F` | LRM / SRM / MRM / MML / ATM / Narc |
+| `GUI_COLOR_WEAPON_PHYSICAL` | Brown `#8B6B3F` | Sword / Hatchet / TSM / Spikes (rare) |
+
+Dispatch logic in `formatCell`: check `WeaponType` subclass or flag. Fallback to generic
+`GUI_COLOR_WEAPONS` if unrecognized (safe for mods / future types).
+
+### 13.4 Phase C — Right-click repair suggestions (deferred)
+
+Invalid cell right-click → context menu: "Missing: HSM — add from Unallocated / move Artemis to same
+location / …". Requires `ValidationFinding` to include `List<RepairAction>`. Deferred until A+B
+played out.
+
+### 13.5 Implementation route
+
+| Phase | Est. complexity | Blocking |
+|---|---|---|
+| **P0.1** (Phase A fundamental) | Low-Medium | **Blocks §12 P1 playtesting** |
+| P0.2 (Phase B subcolor) | Low | Independent; nice-to-have |
+| (deferred) Phase C | Medium-high | After A+B field-validated |
+
+---
+
+## 14. Laser Family Rework (added 2026-11-17, design only, no code)
+
+**Scope**: 6-block overhaul of the OS laser lineup. Full design draft + rationale in
+`OS_LASER_REWORK_DRAFT.md`; this section is a scope index + implementation phasing only. Target state
+numbers for all affected weapons: see `OS_WEAPONS_POST_REWORK_SNAPSHOT.md`.
+
+### 14.1 Scope index
+
+| Block | Summary |
+|---|---|
+| **A** Heavy / Heavy Pulse 分化 | Heavy Laser 保持 canon dmg-for-range/precision/heat 曲线;Heavy Pulse 新加 **UAC-style 双发机制** (single-roll double-tap, nat 2 jam, mode switch); 命名改为 "Large Heavy Pulse Laser" (Large 做形容词) |
+| **B** ER Pulse / EXR Pulse 对标氏族 | OS ER Pulse 射程=Clan Pulse (6/14/20 L);OS EXR Pulse 射程=Clan ER Pulse (7/15/23 L) |
+| **C** EXR 家族 (新加 Enhanced tier) | Laser 超越 Clan ER L (+1 dmg +2-3 range),代价 2× 吨位 / 3× crit;**不含** Heavy / VSP / Pulse 以外的变体 |
+| **D** VSP Laser (新加 Enhanced tier) | 基础 VSP 走 canon fixed range curve (S-3/M-2/L-1 toHit, range-based damage);叙事换为"OS 液态激光介质 + 战术计算机辅助频率调制",独立于 WoB 技术线。新模组 **VSPFMC** (CCS 子生态): 解锁 4 Fire Mode + 挂 BCS+CCS Energy FCM 时额外 -1 命中 |
+| **E** Scattered Laser 弃置 | 跟 BT 激光物理学不兼容,概念转入 `OS_SHELVED_IDEAS.md` 作为未来 OS Plasma 批次的预研素材 |
+| **F** BV 乘数 | Heavy Pulse Double-Tap **×1.30** (对齐 UAC); VSPFMC 挂装 VSP 武器 **×1.15** + 模组 flat +60 |
+
+### 14.2 Implementation route
+
+Independent of §12 / §13 / §15. No blocking dependencies with §12 (which handles Binary/Trinary + Hyper
+Laser); §14 touches Heavy Pulse + ER Pulse + EXR + VSP, a different weapon subset.
+
+| Phase | Scope | Est. complexity |
+|---|---|---|
+| **P1** | Heavy Pulse 双发机制: `OSLargeHeavyPulseLaser` + `OSMediumHeavyPulseLaser` + `OSSmallHeavyPulseLaser` + `OSHeavyPulseLaserHandler extends PulseLaserWeaponHandler` + `setModes({MODE_LASER_SINGLE, MODE_LASER_DOUBLE_TAP})` + jam + heat 2× + BV ×1.30 | Medium |
+| **P2** | ER Pulse 射程数据重调 (`OSERPulseLaser*` 三件改 S/M/L range 对标 Clan Pulse); EXR Pulse 新建 (`OSEXRPulseLaser*` 三件,对标 Clan ER Pulse) | Low-Medium |
+| **P3** | EXR Laser 家族新建: `OSEXRLaserLarge` + `Medium` + `Small`,超越 Clan ER Laser 数值 + 2× 吨位/3× crit 代价 | Low |
+| **P4** | VSP Laser 基础 (3 size): `OSVSPLaser*` extends `VariableSpeedPulseLaserWeapon` + range-based damage (canon pattern); 叙事换为 OS lineage | Low-Medium |
+| **P5** | VSPFMC 模组: 新 MiscType `F_OS_CCS_VSP_CONTROLLER`; handler 内 BCS+CCS Energy FCM gating 检查; `setModes` 4 模式;cross-weapon -1 coordination bonus. 跟 §12 Q3 的 `weapon.getLinkedBy()` Artemis precedent 一致 | Medium |
+| **P6** | MML lint + unit test + playtest | Low |
+
+### 14.3 Cross-reference
+
+- §12 集束/高能激光系: 独立 weapon subset,无冲突。可与 §14 任何 phase 并行
+- §13 MML Validation UI: Heavy Pulse 双发 mode / VSPFMC linking 都是 linking-dependent,**同样受益于 §13 Phase A**。但 §14 本身不强依赖 §13 (没有 construction-time gate,只是 optional modules)
+- §15 Intro Obsolete: 独立批次,无冲突
+
+---
+
+## 15. Introductory 武器 Obsolete 批次 (added 2026-11-17, design only, no code)
+
+**Scope**: 内战前量产的 IS 武器全部归 SL=INTRO + extinct=2885 + reintro=DATE_NONE,共 **22 件**。完整草案见
+`OS_LASER_REWORK_DRAFT.md`。
+
+### 15.1 22 件 Intro 清单
+
+| # | 武器 | 现状 | 动作 |
+|---|---|---|---|
+| **现有 9 件 (加 extinct 2885)** | | | |
+| 1-3 | OSLaser S / M / L | ✓ | 加 extinct 2885 |
+| 4 | OSPPC | ✓ | 加 extinct 2885 |
+| 5 | OSMachineGun | ✓ | 加 extinct 2885 |
+| 6-9 | OSAC 2 / 5 / 10 / 20 | ✓ | 加 extinct 2885 |
+| **移出 Intro 1 件** | | | |
+| — | OSPlasmaCannon | SL=INTRO | **升 Improve** (SL=ADVANCED, 2900/2930/2960) |
+| **新建 13 件 Intro 级** | | | |
+| 10 | OSFlamer | — | 新建 (canon IS Flamer 数据照抄) |
+| 11-13 | OSSmallPulseLaser / OSMediumPulseLaser / OSLargePulseLaser | — | 新建 (canon IS SPL/MPL/LPL 数据照抄) |
+| 14-17 | OSLRM 5 / 10 / 15 / 20 | — | 新建 (canon IS LRM 数据照抄) |
+| 18-20 | OSSRM 2 / 4 / 6 | — | 新建 (canon IS SRM 数据照抄) |
+| 21 | OSNarcIntro | — | 新建 (canon Narc 数据照抄) |
+| 22 | OSArtemisIVIntro | — | 新建 (canon Artemis IV FCS 数据照抄) |
+
+### 15.2 时间线语义
+
+- **extinct = 2885** (2880-2890 中点)
+- **reintro = DATE_NONE** (永不复用; Intro 已被 Improve 系列覆盖)
+- **Intro → Improve 15 年 gap (2885 绝迹 → 2900 Improve 普及)**: 保留作**叙事性紧张期** ("OS 军队渡过技术断层焦虑期"),为 Improve 系列的技术突破铺叙事意义
+
+### 15.3 Implementation route
+
+| Phase | Scope | Est. complexity |
+|---|---|---|
+| **P1** | 现有 9 件加 extinct 2885 (`setISAdvancement(..., 2885, DATE_NONE)` 批量改) | Low |
+| **P2** | OSPlasmaCannon tier 调整: INTRO → ADVANCED, 日期 2900/2930/2960 | Low |
+| **P3** | 新建 13 件 Intro 武器 (Flamer / Pulse 3 / LRM 4 / SRM 3 / Narc / Artemis IV),全部走 canon IS 数据 + OS 包装 (TechBase.OUTER_SPHERE, Faction.LEGION) | Medium |
+| **P4** | MekFileParser lookup 名对齐,存档兼容 `addLookupName` | Low |
+| **P5** | MML / MekHQ 过滤器显示 "Obsolete" 标签 (如果 UI 支持 extinct 状态显示) | Low (可能已自动工作) |
