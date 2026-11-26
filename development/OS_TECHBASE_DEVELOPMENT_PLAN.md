@@ -23,9 +23,9 @@ Quick index — jump to a section instead of scanning the whole file.
 - **Section 9 — OS Modular Electronics: BCS & CCS** [active/DESIGN]: two systems — **BCS** (Battle Computer System: info/command/EW, Tacticon B-2500 lineage, modular track + Advance specialized cores C-X280/Raven/G-X100) and **CCS** (Combat Computer System: single-mech fire control, C-2500 core + weapon-type modules + Composite). Dissolves canon AES⊥TC / AES⊥MASC / standalone-C3 into a modular ecosystem balanced by a two-core tonnage tax. **§9.6** adds a C3-network target-designator sub-family (Kestrel / Shrike / Lodestar).
 - **OS missile munitions + range redesign (2026-07-31):** SRM/LRM/MRM special munitions **✅ done**; the SRM/MRM/LRM range-specialization triad (MRM medium -1 / LRM long -1) **✅ done**. Detail under "⭐ Development priority" below.
 - **Section 11 — OS Actuator & Motive Systems (AES-I & AMS-I)** [design, not coded]: Improve-tier AMS-I (vehicle, −2 motive-crit, lighter) + a reconceived Mek-only AES-I (mobility/handling: −1 to-hit when run/jump, offsets Hardened/Modular Armor MP penalties; no TC/BCS/CCS/MASC exclusion).
-- **Section 12 — 集束激光系 + 高能激光系 modular architecture** [design 2026-11-08, refined 2026-11-13, §12.6-12.8 resolved 2026-11-17, not coded]: splits the former "异种集束激光系" into two independent tech lines. Base Binary/Trinary (Resonance stripped) + 3 optional modules (RM / LEM / LEC, all 2t/2c, RM ⊥ LEM). **Hyper Laser repositioned as 3-variant Experimental anti-Ascended coordination weapon** (ER base / EXR extended-range / Heavy close-punch, lineage changed from "naval micro-ization" to "Binary + Heavy hybrid"), each with mandatory HSM + C-2500 components, and **BCS network-activated precision** (not inherent; ER −1 all brackets / EXR Long −1 Ext −2 / Heavy Short −2 Med −1). ER Binary/Trinary deleted; Hyper PPC deferred to a separate "Heavy PPC super-heavy evolution" batch. Supersedes 2026-11-07 PLM/ACJ designs (both superseded/废弃). §12.6 resolves 4 implementation questions (Artemis / PPC Capacitor precedent); §12.7 lists 7 implementation touchpoints.
+- **Section 12 — 集束激光系 + 高能激光系 modular architecture** [design 2026-11-08, refined 2026-11-13, §12.6-12.8 resolved 2026-11-17, not coded]: splits the former "异种集束激光系" into two independent tech lines. Base Binary/Trinary (Resonance stripped) + 3 optional modules (RM / LEM / LEC, all 2t/2c, RM ⊥ LEM). **HPER Laser repositioned as 3-variant Experimental anti-Ascended coordination weapon** (ER base / EXR extended-range / Heavy close-punch, lineage changed from "naval micro-ization" to "Binary + Heavy hybrid"), each with mandatory HSM + C-2500 components, and **BCS network-activated precision** (not inherent; ER −1 all brackets / EXR Long −1 Ext −2 / Heavy Short −2 Med −1). ER Binary/Trinary deleted; Hyper PPC deferred to a separate "Heavy PPC super-heavy evolution" batch. Supersedes 2026-11-07 PLM/ACJ designs (both superseded/废弃). §12.6 resolves 4 implementation questions (Artemis / PPC Capacitor precedent); §12.7 lists 7 implementation touchpoints.
 - **Section 13 — MML Validation UI enhancement** [design 2026-11-17, not coded]: extend the current single "unit invalid" label into **per-Critical-Slot red highlighting + tooltip** for illegal components. Phase A is a **P0 prerequisite for §12 playtesting** (all linking-dependent OS components would otherwise fail silently). Phase B adds MechWarrior-style weapon subcolor (Energy/Ballistic/Missile/Physical); Phase C (right-click repair) deferred.
-- **Section 14 — Laser Family Rework** [design 2026-11-17, not coded]: 6-block overhaul of OS lasers. (a) Heavy/Heavy Pulse 两族分化,Heavy Pulse 加 UAC-style 双发;(b) ER Pulse / EXR Pulse 严格对标 Clan Pulse / Clan ER Pulse 射程;(c) EXR Laser 新家族,超越 Clan ER L 代价 2× 吨位/3× crit,不含 Heavy/VSP 变体;(d) VSP 单件 Enhanced + 新模组 VSPFMC(BCS+CCS gated);(e) Scattered 激光 ⇒ 弃置转 Plasma 预研(见 `OS_SHELVED_IDEAS.md`);(f) BV 乘数 Heavy Pulse 双发 ×1.30 对齐 UAC。**完整草案见 `OS_LASER_REWORK_DRAFT.md`**,落实后快照见 `OS_WEAPONS_POST_REWORK_SNAPSHOT.md`。
+- **Section 14 — Laser Family Rework** [design 2026-11-17, not coded]: 6-block overhaul of OS lasers. (a) Heavy/Heavy Pulse 两族分化,Heavy Pulse 加 UAC-style 双发;(b) ER Pulse / EXR Pulse 严格对标 Clan Pulse / Clan ER Pulse 射程;(c) **Enhanced ER 系列 rename 为 EXR + 定位重设** (高伤+高射+低热+大吨位大 crit+Gauss-式殉爆; 2026-11-17 修订: 原 "新加 EXR 家族" 方案废弃);(d) VSP 单件 Enhanced + 新模组 VSPFMC(BCS+CCS gated);(e) Scattered 激光 ⇒ 弃置转 Plasma 预研(见 `OS_SHELVED_IDEAS.md`);(f) BV 乘数 Heavy Pulse 双发 ×1.30 对齐 UAC。**完整草案见 `OS_LASER_REWORK_DRAFT.md`**,落实后快照见 `OS_WEAPONS_POST_REWORK_SNAPSHOT.md`。
 - **Section 15 — Introductory 武器 Obsolete 批次** [design 2026-11-17, not coded]: 内战前(2786 前)量产的 IS 武器全部归 SL=INTRO + extinct=2885。现有 10 件 + 新建 12 件(Flamer / Pulse 3 / LRM 4 / SRM 3 / Narc / Artemis IV) = **22 件 Intro 清单**。Plasma Cannon 移出 Intro 升 Improve。Intro→Improve 15 年 gap(2885-2900)保留作叙事性紧张期。
 
 Shelved ideas are parked in **[OS_SHELVED_IDEAS.md](OS_SHELVED_IDEAS.md)**. Splitting this plan into
@@ -1257,7 +1257,7 @@ mechanic — no engine work).
 
 ## 12. 集束激光系 + 高能激光系 modular architecture (added 2026-11-08, design only, no code)
 
-**Supersedes** the 2026-11-07 Hyper Laser + PLM/ACJ/HSM proposal. The new architecture splits what was a single
+**Supersedes** the 2026-11-07 HPER Laser + PLM/ACJ/HSM proposal. The new architecture splits what was a single
 "异种集束激光系" (Binary/Trinary/Hyper family) into **two independent technology lines**, with modular components.
 
 Reference doc: `OS_WEAPONS_VALUES_AND_MECHANICS.md` → "📐 2026-11-08 架构重构决议".
@@ -1272,9 +1272,9 @@ Reference doc: `OS_WEAPONS_VALUES_AND_MECHANICS.md` → "📐 2026-11-08 架构�
     - **Laser Energy Capacitor (LEC)**: charge-then-fire for +5 dmg / +5 heat, explosive
   - Compatibility: RM ⊥ LEM (both modify optics); LEC compatible with either
 - **高能激光系** (Experimental tier, 3 variants — 2026-11-13 refinement):
-  - **Hyper Laser (ER)** — `OSHyperLaserLarge` (existing, base variant): 28 dmg / 32 heat / 12/24/36/50
-  - **Hyper Laser EXR** — `OSHyperLaserLargeEXR` (new): 24 dmg / 28 heat / **14/28/42/60** (延伸射程 + 降功率)
-  - **Hyper Laser Heavy** — `OSHyperLaserLargeHeavy` (new, 10t/7c): 36 dmg / 32 heat / **8/16/24/32** (近距 punch,更强发射源)
+  - **Large HPER Laser (base)** — `OSLargeHPERLaser` (existing, base variant): 28 dmg / 32 heat / 12/24/36/50
+  - **Large HPER Laser Extended** — `OSLargeHPERLaserExtended` (new): 24 dmg / 28 heat / **14/28/42/60** (延伸射程 + 降功率)
+  - **Large HPER Laser Close** — `OSLargeHPERLaserClose` (new, 10t/7c): 36 dmg / 32 heat / **8/16/24/32** (近距 punch,更强发射源)
   - **Mandatory** components for all 3 variants: HSM (Hyper Stabilization Module, 2t/2c) + C-2500 Combat Computer Core (1t/2c)
   - **Optional** component: CCS Energy FCM Module (additional −1 to-hit, uses §9.2 infrastructure)
   - **NEW signature (replaces range-based inherent precision)**: **BCS network-activated precision** —
@@ -1282,7 +1282,7 @@ Reference doc: `OS_WEAPONS_VALUES_AND_MECHANICS.md` → "📐 2026-11-08 架构�
     - **EXR**: Long −1 / Extreme −2 when networked
     - **Heavy**: Short −2 / Medium −1 when networked
     - **Not networked** = **no precision bonus** (standard BT range penalties apply)
-- **Deletions**: `OSERBinaryLaserSystem`, `OSERTrinaryLaserSystem` (long-range niche absorbed by Hyper Laser)
+- **Deletions**: `OSERBinaryLaserSystem`, `OSERTrinaryLaserSystem` (long-range niche absorbed by HPER Laser)
 - **Deferred**: `OSHyperPPC` repositioning (future → Heavy PPC's super-heavy mech evolution, parallel to Improve
   Heavy Gauss Rifle — not an Experimental-tier Hyper-laser peer)
 - **Superseded**: 2026-11-07 PLM and ACJ designs (PLM replaced by LEC; ACJ replaced by LEM)
@@ -1293,14 +1293,14 @@ Two canon lineages, cleanly separated:
 - **集束激光** = multi-barrel coherent resonance, indigenous RoOS tech, Advance tier, OS "modular + serviceable"
   design philosophy fully realized through 3-module system
 - **高能激光** (2026-11-13 refinement): no longer "naval laser micro-ization". **New lineage**:
-  Hyper Laser is developed from **OSR's Binary multi-barrel coherent laser system + Heavy laser craftsmanship** as the
+  HPER Laser is developed from **OSR's Binary multi-barrel coherent laser system + Heavy laser craftsmanship** as the
   **最新锐反 Ascended 能量武器** (latest anti-Ascended energy weapon). Its combat purpose is to **leverage OSR's
   advanced C3 system and BCS (Battle Computer System) coordination to maximize long-range firepower**, suppressing
   **The Ascended's mass-deployed drone mechs and vehicles** (drone swarm doctrine).
   - This narrative pivot replaces the earlier "naval → mech miniaturization" angle. The weapon is now an **indigenous
     OSR synthesis** of two already-indigenous OSR laser lines (Binary + Heavy).
   - The **precision bonus is NO LONGER inherent** to the weapon — it is an **OSR network coordination product**.
-    Hyper Laser is a **network amplifier, not an independent sniper rifle**, by design.
+    HPER Laser is a **network amplifier, not an independent sniper rifle**, by design.
   - Canon asymmetry note (still relevant for Hyper PPC positioning): sub-capital lasers exist in canon BT (SCL/1-3,
     Word of Blake 3073), but **sub-capital PPCs do NOT exist in canon** — PPC miniaturization was historically
     harder than laser miniaturization. This supports **Hyper PPC taking a different path** (= Heavy PPC super-heavy
@@ -1320,7 +1320,7 @@ Two canon lineages, cleanly separated:
 
 Trinary scales similarly at 24 dmg base.
 
-### 12.4 Hyper Laser 3-variant system cost (2026-11-13 refinement)
+### 12.4 HPER Laser 3-variant system cost (2026-11-13 refinement)
 
 Per-variant breakdown (武器 + mandatory HSM 2t/2c + C-2500 1t/2c = **+3t/+4c** 必需堆):
 
@@ -1352,12 +1352,12 @@ WSC analysis summary (期望伤 adjusted for BCS activation +~20%):
 | **P1** | New 3 MiscType modules + flags (`F_OS_LASER_RESONANCE` / `F_OS_LASER_EM_MODULATOR` / `F_OS_LASER_ENERGY_CAPACITOR`); mount constraints | Medium |
 | **P2** | Binary/Trinary handler: strip Resonance from base, add mount-based trigger (fires ×1.30/1.50 only if host weapon has RM mounted) | Medium |
 | **P3** | LEM handler (bypasses `TWDamageManager` reduction map for RM-flagged attacks); LEC handler (charge state, extends PPCCapacitorHandler pattern) | Medium-high |
-| **P4** | Hyper Laser 3-variant system: see breakdown below | Medium-high |
-| **P4a** | New weapon classes: `OSHyperLaserLargeEXR` (24/28, 14/28/42/60 range) + `OSHyperLaserLargeHeavy` (36/32 @ 10t/7c, 8/16/24/32 range); reuse `OSHyperLaserLarge` base class's instability/HSM/C-2500 machinery | Low |
-| **P4b** | Remove `−1` inner precision from existing Hyper Laser; add **BCS network condition check + per-variant precision block** to `ComputeToHit` (ER: −1 all brackets / EXR: Long −1 Ext −2 / Heavy: Short −2 Med −1). Reuse §9.1 BCS network detection + §9.6 `OSNetworkDesignators.networkCoordinationToHit` pattern | Medium |
-| **P4c** | Mandatory-component gate in `TestMek`: if no HSM AND no C-2500 core → **Hyper Laser (any variant) illegal construction** (not firing-time soft lockout, per §12.6 decision) | Medium |
-| **P4d** | HSM compatibility extension: current HSM spec lists only `OSHyperLaserLarge` + `OSHyperPPC` as compatible; add EXR and Heavy variants to compat list | Low |
-| **P4e** | `equipmentmessages.properties` info updates: new "Binary + Heavy hybrid anti-Ascended" narrative text for all 3 Hyper Laser variants + HSM | Low |
+| **P4** | HPER Laser 3-variant system: see breakdown below | Medium-high |
+| **P4a** | New weapon classes: `OSLargeHPERLaserExtended` (24/28, 14/28/42/60 range) + `OSLargeHPERLaserClose` (36/32 @ 10t/7c, 8/16/24/32 range); reuse `OSLargeHPERLaser` base class's instability/HSM/C-2500 machinery | Low |
+| **P4b** | Remove `−1` inner precision from existing HPER Laser; add **BCS network condition check + per-variant precision block** to `ComputeToHit` (ER: −1 all brackets / EXR: Long −1 Ext −2 / Heavy: Short −2 Med −1). Reuse §9.1 BCS network detection + §9.6 `OSNetworkDesignators.networkCoordinationToHit` pattern | Medium |
+| **P4c** | Mandatory-component gate in `TestMek`: if no HSM AND no C-2500 core → **HPER Laser (any variant) illegal construction** (not firing-time soft lockout, per §12.6 decision) | Medium |
+| **P4d** | HSM compatibility extension: current HSM spec lists only `OSLargeHPERLaser` + `OSHyperPPC` as compatible; add EXR and Heavy variants to compat list | Low |
+| **P4e** | `equipmentmessages.properties` info updates: new "Binary + Heavy hybrid anti-Ascended" narrative text for all 3 HPER Laser variants + HSM | Low |
 | **P5** | Delete `OSERBinaryLaserSystem` / `OSERTrinaryLaserSystem`; register `addLookupName` for save-compat; compile + MML lint + playtest | Low |
 
 ### 12.6 Resolved implementation decisions (2026-11-17)
@@ -1400,16 +1400,16 @@ Listed in dependency order (don't code touchpoint N before N-1 is in place):
 | 3 | **BLK save/load** | `BLKFile.java:418, :1043, :1102` | Generic to all linking — **no change needed** |
 | 4 | **BV calculation** | `BVCalculator.java:863-878` (Artemis flag branches) | Add 3 branches: RM → flat +80; LEM → weapon ×1.15 + flat +30; LEC → flat +60 |
 | 5 | **Firing handler** | `PPCHandler.java` + new `OSBinaryLaserHandler` / `OSTrinaryLaserHandler` | Query `weapon.getLinkedBy()` for RM/LEM flags; apply Resonance ×1.30/×1.50 vs standard armor only (RM); bypass special-armor reduction map (LEM); +5 damage if `ChargeLevel.CHARGED` (LEC) |
-| 6 | **Construction validation** | `TestEntity.java:1985-2006` (Artemis pairing) | New checks: RM/LEM/LEC must be same location as linked weapon; RM ⊥ LEM (one weapon's linkedBy chain can't contain both flags); Hyper Laser variant without HSM + C-2500 → illegal |
+| 6 | **Construction validation** | `TestEntity.java:1985-2006` (Artemis pairing) | New checks: RM/LEM/LEC must be same location as linked weapon; RM ⊥ LEM (one weapon's linkedBy chain can't contain both flags); HPER Laser variant without HSM + C-2500 → illegal |
 | 7 | **MML UI** | `CritCellUtil.java:105-126` (type-based coloring) | Covered by §13 Phase A — invalid cells highlighted red + tooltip explains error |
 
 ### 12.8 Relationship to other OS systems
 
-- **CCS (§9.2)**: Hyper Laser's mandatory C-2500 core + optional Energy FCM module exercises the existing CCS
-  infrastructure. No new CCS work needed; just adds Hyper Laser to the list of weapons that can host an
+- **CCS (§9.2)**: HPER Laser's mandatory C-2500 core + optional Energy FCM module exercises the existing CCS
+  infrastructure. No new CCS work needed; just adds HPER Laser to the list of weapons that can host an
   Energy FCM linking.
 - **HSM (2026-11-07 design, retained)**: already specced at 2t/2c, Advance TR F SL ADVANCED, intro 3045/3050/3055.
-  Flag `F_OS_HSM` can stay in the current spec; semantic change is "optional → mandatory" for Hyper Laser
+  Flag `F_OS_HSM` can stay in the current spec; semantic change is "optional → mandatory" for HPER Laser
   (enforced at `TestMek` construction).
 - **PLM / ACJ**: **DELETED from plan**. Any historical references in this plan doc or in `OS_WEAPONS_VALUES_AND_MECHANICS.md`
   should treat them as superseded (not implemented in code).
@@ -1418,7 +1418,7 @@ Listed in dependency order (don't code touchpoint N before N-1 is in place):
 
 ## 13. MML Validation UI enhancement (added 2026-11-17, design only, no code)
 
-**Driver**: §12 Hyper Laser + 集束 lasers introduce five linking-dependent modular components (HSM /
+**Driver**: §12 HPER Laser + 集束 lasers introduce five linking-dependent modular components (HSM /
 C-2500 / RM / LEM / LEC). Current MML validation fires a single "unit invalid" label at the StatusBar
 (`StatusBar.java:232`: `invalid.setVisible(!testEntity.correctEntity(sb))`) with no per-component
 granularity — players can't tell *which* slot is broken. Without per-cell feedback, the §12
@@ -1493,7 +1493,7 @@ numbers for all affected weapons: see `OS_WEAPONS_POST_REWORK_SNAPSHOT.md`.
 |---|---|
 | **A** Heavy / Heavy Pulse 分化 | Heavy Laser 保持 canon dmg-for-range/precision/heat 曲线;Heavy Pulse 新加 **UAC-style 双发机制** (single-roll double-tap, nat 2 jam, mode switch); 命名改为 "Large Heavy Pulse Laser" (Large 做形容词) |
 | **B** ER Pulse / EXR Pulse 对标氏族 | OS ER Pulse 射程=Clan Pulse (6/14/20 L);OS EXR Pulse 射程=Clan ER Pulse (7/15/23 L) |
-| **C** EXR 家族 (新加 Enhanced tier) | Laser 超越 Clan ER L (+1 dmg +2-3 range),代价 2× 吨位 / 3× crit;**不含** Heavy / VSP / Pulse 以外的变体 |
+| **C** EXR 家族 (Enhanced ER rebrand + 定位重设, 2026-11-17 修订) | **原 Enhanced ER Laser 系列 rename 为 EXR 系列** (命名风格: `EXR + size + Laser`); 定位重设为 **高伤 + 高射 + 低热 + 大吨位大 crit 代价**; 去掉原 Enhanced ER 的 -1 命中加成; **加 F_EXPLOSIVE 殉爆机制** (Large 10 dmg internal / Medium 5 dmg / Small 无); EXR Pulse 系仅 rename (Enhanced ER Pulse → EXR Pulse Laser), 数值 pending |
 | **D** VSP Laser (新加 Enhanced tier) | 基础 VSP 走 canon fixed range curve (S-3/M-2/L-1 toHit, range-based damage);叙事换为"OS 液态激光介质 + 战术计算机辅助频率调制",独立于 WoB 技术线。新模组 **VSPFMC** (CCS 子生态): 解锁 4 Fire Mode + 挂 BCS+CCS Energy FCM 时额外 -1 命中 |
 | **E** Scattered Laser 弃置 | 跟 BT 激光物理学不兼容,概念转入 `OS_SHELVED_IDEAS.md` 作为未来 OS Plasma 批次的预研素材 |
 | **F** BV 乘数 | Heavy Pulse Double-Tap **×1.30** (对齐 UAC); VSPFMC 挂装 VSP 武器 **×1.15** + 模组 flat +60 |
@@ -1507,7 +1507,7 @@ Laser); §14 touches Heavy Pulse + ER Pulse + EXR + VSP, a different weapon subs
 |---|---|---|
 | **P1** | Heavy Pulse 双发机制: `OSLargeHeavyPulseLaser` + `OSMediumHeavyPulseLaser` + `OSSmallHeavyPulseLaser` + `OSHeavyPulseLaserHandler extends PulseLaserWeaponHandler` + `setModes({MODE_LASER_SINGLE, MODE_LASER_DOUBLE_TAP})` + jam + heat 2× + BV ×1.30 | Medium |
 | **P2** | ER Pulse 射程数据重调 (`OSERPulseLaser*` 三件改 S/M/L range 对标 Clan Pulse); EXR Pulse 新建 (`OSEXRPulseLaser*` 三件,对标 Clan ER Pulse) | Low-Medium |
-| **P3** | EXR Laser 家族新建: `OSEXRLaserLarge` + `Medium` + `Small`,超越 Clan ER Laser 数值 + 2× 吨位/3× crit 代价 | Low |
+| **P3** | **Enhanced ER Laser 系列重命名为 EXR + 定位重设 (2026-11-17 修订)**: `OSEnhancedERLaserLarge/Medium/Small` 全线 rename 为 `OSEXRLargeLaser/EXRMediumLaser/EXRSmallLaser`; 数值更新 (Large 12/10/9-17-28 @ 8t 3c; Medium 9/5/5-11-17 @ 2t 2c; Small 6/2/3-6-10 @ 1t 2c); 去 -1 命中加成; 加 `F_EXPLOSIVE` 殉爆机制 (Large 10/Medium 5/Small 无); Enhanced ER Pulse → EXR Pulse Laser 仅 rename, 数值 pending | Medium |
 | **P4** | VSP Laser 基础 (3 size): `OSVSPLaser*` extends `VariableSpeedPulseLaserWeapon` + range-based damage (canon pattern); 叙事换为 OS lineage | Low-Medium |
 | **P5** | VSPFMC 模组: 新 MiscType `F_OS_CCS_VSP_CONTROLLER`; handler 内 BCS+CCS Energy FCM gating 检查; `setModes` 4 模式;cross-weapon -1 coordination bonus. 跟 §12 Q3 的 `weapon.getLinkedBy()` Artemis precedent 一致 | Medium |
 | **P6** | MML lint + unit test + playtest | Low |

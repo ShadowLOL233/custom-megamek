@@ -92,23 +92,48 @@
 
 (Improve ER Pulse / Enhanced ER Pulse 按比例 scaling, 详见 WEAPONS doc)
 
-### 1.7 EXR Laser (新加 Enhanced tier)
+### 1.7 EXR Laser (Enhanced ER rebrand + 定位重设, 2026-11-17 修订)
 
-> 超越 Clan ER L, 代价 2× 吨位 / 3× crit。不含 Heavy / VSP / Pulse 以外变体。
+> **2026-11-17 修订**: 从原 "新加 EXR 家族" 方案转为 **原 Enhanced ER Laser 系列 rename + 定位重设**。
+>
+> **新定位**: 高伤 (激光范畴内) + 高射程 + 低热 + **大吨位大 crit 代价** + **Gauss-式殉爆机制**。去掉原 Enhanced ER 的 -1 命中加成签名。
+>
+> **命名风格**: `EXR + size + Laser` (对应 `OSEXRLargeLaser` / `OSEXRMediumLaser` / `OSEXRSmallLaser`)
 
-| 武器 | dmg | heat | 射程 | toHit | t/c | 对标 |
+| 武器 | dmg | heat | 射程 | toHit | t/c | BV | 殉爆 |
+|---|---|---|---|---|---|---|---|
+| **EXR Small Laser** (`OSEXRSmallLaser`) | 6 | 2 | 3/6/10/14 | 0 | 1 / 2 | ~65 | 无 |
+| **EXR Medium Laser** (`OSEXRMediumLaser`) | 9 | 5 | 5/11/17/24 | 0 | 2 / 2 | ~170 | 5 dmg + 1d6 crit |
+| **EXR Large Laser** (`OSEXRLargeLaser`) | **12** | **10** | **9/17/28/38** | 0 | **8 / 3** | **~320** | **10 dmg + 2d6 crit** |
+
+**殉爆机制** (类 Gauss `F_EXPLOSIVE`): crit hit 命中 EXR 槽位 → 内部爆炸。
+叙事: EXR 的精密液冷管路 + 激光二极管高压过冷却 → crit 下易殉爆。
+- Large: 10 dmg internal + 2d6 额外 crit roll
+- Medium: 5 dmg internal + 1d6 额外 crit roll
+- Small: 无 (激光介质 scale 过小)
+
+**对标 Clan ER Large 验证**:
+- Clan ER Large: 10/12/8-15-25/4t 1c/BV 248 (BV/WSC_t = 24.8)
+- EXR Large: 12/10/9-17-28/8t 3c/BV 320 (BV/WSC_t = 24.6) — **公平定价**
+- EXR 用 2× 吨位 / 3× crit / 殉爆风险 换 +2 dmg / -2 heat / +1-3 格射程
+
+**对标 OS ER PPC**: EXR Large 综合碾压 ER PPC, 但 +1t / BV +91 / 殉爆 / 无 PPC Capacitor 增强 / 晚 200 年才问世 — 两者不同 tier 不直接竞争, 保持存在空间。
+
+### 1.8 EXR Pulse Laser (Enhanced ER Pulse rebrand, rename only, 数值 pending)
+
+> **2026-11-17 修订**: Enhanced ER Pulse 系列重命名为 EXR Pulse Laser 系列。
+>
+> **本轮仅 rename, 数值和定位调整 pending** (是否保留 -3 命中加成 / 是否加殉爆 / 是否走 "高伤+高射+低热+大代价" 路线待后续讨论)。
+>
+> **命名风格**: `EXR + size + Pulse Laser` (对应 `OSEXRLargePulseLaser` / `OSEXRMediumPulseLaser` / `OSEXRSmallPulseLaser`)
+
+| 武器 (当前) | dmg | heat | 射程 | toHit | t/c | BV |
 |---|---|---|---|---|---|---|
-| **OSEXRLaserSmall** | 6 | 2 | **3/5/7** | 0 | 1.5t / 2c | 超越 Clan ER Small |
-| **OSEXRLaserMedium** | 8 | 5 | **6/12/18** | 0 | 3t / 2c | 超越 Clan ER Medium |
-| **OSEXRLaserLarge** | 11 | 12 | **8/15/27** | 0 | 8t / 3c | 超越 Clan ER Large |
+| EXR Small Pulse Laser (`OSEXRSmallPulseLaser`, 原 `OSEnhancedERPulseLaserSmall`) | 5 | 4 | 3/5/7/10 | **-3** | 1/1 | 90 |
+| EXR Medium Pulse Laser (`OSEXRMediumPulseLaser`, 原 `OSEnhancedERPulseLaserMedium`) | 10 | 12 | 4/8/12/16 | **-3** | 2/2 | 240 |
+| EXR Large Pulse Laser (`OSEXRLargePulseLaser`, 原 `OSEnhancedERPulseLaserLarge`) | 14 | 18 | 6/14/22/30 | **-3** | 6/4 | 350 |
 
-### 1.8 EXR Pulse Laser (新加) — 严格对标 Clan ER Pulse
-
-| 武器 | dmg | heat | 射程 | toHit | t/c | 对标 |
-|---|---|---|---|---|---|---|
-| **OSEXRPulseLaserSmall** | 5 | 3 | **2/4/6** | -2 | 2.5t / 2c | Clan ER Small Pulse |
-| **OSEXRPulseLaserMedium** | 7 | 6 | **5/9/14** | -2 | 4t / 3c | Clan ER Medium Pulse |
-| **OSEXRPulseLaserLarge** | 10 | 13 | **7/15/23** | -2 | 8t / 3c | **Clan ER Large Pulse** |
+数值与原 Enhanced ER Pulse 系列持平 (G·STD, 3000/3025/3050 intro, −3 toHit 加成保留)。
 
 ### 1.9 Heavy Laser 系列 (保持 canon dmg 换 range 曲线)
 
@@ -177,7 +202,7 @@
 | Binary + LEM + LEC | 21 | **21** | 反精英爆发 |
 | Binary + RM + LEM | **INVALID** (optics mutex) | — | — |
 
-### 1.13 高能激光系 (Hyper Laser 3 变体) — Experimental
+### 1.13 高能激光系 (HPER Laser 3 变体) — Experimental
 
 > **必需堆**: HSM (2t/2c) + C-2500 Combat Computer Core (1t/2c) — host Mek 不装 → MML 构造期拒绝。
 >
@@ -185,11 +210,11 @@
 
 | 变体 | dmg | heat | 射程 | t/c | BV (本体) | 系统 BV | BCS 精度 (入网) |
 |---|---|---|---|---|---|---|---|
-| **Hyper Laser (ER)** | 28 | 32 (+1d6 t3+) | 12/24/36/50 | 8t / 6c | 900 | ~1000 | **-1 全距** |
-| **Hyper Laser EXR** (新) | 24 | 28 (+1d6 t3+) | **14/28/42/60** | 8t / 6c | 780 | ~880 | **Long -1 / Ext -2** |
-| **Hyper Laser Heavy** (新) | 36 | 32 (+1d6 t3+) | **8/16/24/32** | 10t / 7c | 1050 | ~1150 | **Short -2 / Med -1** |
+| **Large HPER Laser (base)** | 28 | 32 (+1d6 t3+) | 12/24/36/50 | 8t / 6c | 900 | ~1000 | **-1 全距** |
+| **Large HPER Laser Extended** (新) | 24 | 28 (+1d6 t3+) | **14/28/42/60** | 8t / 6c | 780 | ~880 | **Long -1 / Ext -2** |
+| **Large HPER Laser Close** (新) | 36 | 32 (+1d6 t3+) | **8/16/24/32** | 10t / 7c | 1050 | ~1150 | **Short -2 / Med -1** |
 
-**删除**: `OSERBinaryLaserSystem`, `OSERTrinaryLaserSystem` (职能并入 Hyper Laser)。
+**删除**: `OSERBinaryLaserSystem`, `OSERTrinaryLaserSystem` (职能并入 HPER Laser)。
 
 ---
 
@@ -253,7 +278,7 @@
   ...
 3000 ─── VSP / VSPFMC / Advance 系列 (Binary/Trinary + RM/LEM/LEC)
   ...
-3045 ─── Hyper Laser 系列 (Experimental)
+3045 ─── HPER Laser 系列 (Experimental)
 ```
 
 ---
@@ -265,18 +290,18 @@
 
 | 武器 / 组件 | 依赖 | 效果 |
 |---|---|---|
-| **Hyper Laser (3 变体)** | 必需 HSM + C-2500 (构造期 gate) | TestMek 校验; 不装 → MML 拒绝保存 |
-| Hyper Laser | 可选 BCS 入网 | **激活精度加成** (ER -1 全距 / EXR L-1 E-2 / Heavy S-2 M-1); 不入网零精度 |
-| Hyper Laser | 可选 CCS Energy FCM | 叠加 -1 命中 (独立于 BCS 精度) |
+| **HPER Laser (3 变体)** | 必需 HSM + C-2500 (构造期 gate) | TestMek 校验; 不装 → MML 拒绝保存 |
+| HPER Laser | 可选 BCS 入网 | **激活精度加成** (ER -1 全距 / EXR L-1 E-2 / Heavy S-2 M-1); 不入网零精度 |
+| HPER Laser | 可选 CCS Energy FCM | 叠加 -1 命中 (独立于 BCS 精度) |
 | **VSP Laser** | 可选 VSPFMC (`F_OS_CCS_VSP_CONTROLLER`) | 无 VSPFMC → canon 范围精度; 挂 VSPFMC → +Fire Mode 切换 |
 | VSP + VSPFMC | 可选 BCS + CCS Energy FCM | VSPFMC 额外 **-1 命中** (若 host 装齐 BCS+CCS Energy FCM) |
 | **Binary / Trinary Laser** | 可选 RM / LEM / LEC 模组 (任意组合, RM ⊥ LEM) | 见 §1.12 |
 
 ### 3.2 §9.6 Network Coordination Cap 交互
 
-- **Hyper Laser BCS 精度**: **独立于** `networkCoordinationToHit` 路径, 不受 §9.3 -2 总上限约束 — EXP tier 件"破上限 privilege"
+- **HPER Laser BCS 精度**: **独立于** `networkCoordinationToHit` 路径, 不受 §9.3 -2 总上限约束 — EXP tier 件"破上限 privilege"
 - **VSPFMC CCS 协调 -1**: **独立于** network cap, 不走 Kestrel/Shrike 协调路径
-- **CCS Energy FCM** (挂 Hyper Laser 或 VSP 的): 独立叠加
+- **CCS Energy FCM** (挂 HPER Laser 或 VSP 的): 独立叠加
 
 ### 3.3 Modular 武器 BV 记账 (§12.6 Q4 决议)
 
@@ -304,14 +329,14 @@
 | **Improve (SL=ADVANCED)** | 2900 / 2930 / 2960 | DATE_NONE | OSImproveLaser 系列, OSImproveHeavyLaser, OSImproveERPulse, OSPlasmaCannon (新 tier 后) |
 | **Enhanced (SL=ADVANCED)** | 3000 / 3010 / 3020 | DATE_NONE | OSEnhancedERLaser, **OSEXRLaser, OSEXRPulseLaser, OSVSPLaser + VSPFMC** |
 | **Advance (SL=ADVANCED)** | 3060 / 3070 / 3080 | DATE_NONE | **Binary/Trinary + RM/LEM/LEC**, OSEnhancedERPulse |
-| **Experimental (SL=EXPERIMENTAL)** | 3045 / 3050 / 3055 | DATE_NONE | **Hyper Laser 3 变体** (ER / EXR / Heavy) |
+| **Experimental (SL=EXPERIMENTAL)** | 3045 / 3050 / 3055 | DATE_NONE | **HPER Laser 3 变体** (ER / EXR / Heavy) |
 
 ### 4.2 关键观察
 
 1. **2885 extinct**: 22 件 Intro 武器一致绝迹, 后续 OS 军队**不可生产或重装**。这些件在 2885 后的战场只在**旧机甲残骸**中出现。
 2. **2900 Improve 普及**: Intro 绝迹后 15 年 gap, 填补这个 gap 的是 **OSImprove* 系列** (更先进的激光 + 新 AC + 新导弹)。
 3. **3000 Enhanced**: OS 技术成熟期, VSP / EXR / EXR Pulse 都在此 tier。
-4. **3045 Experimental** (Hyper Laser): **比 Advance (3060) 早** — 代表 OS 技术边缘的"原型件", 虽然诞生早但规模化推迟; Advance (3060) 才是量产成熟期。
+4. **3045 Experimental** (HPER Laser): **比 Advance (3060) 早** — 代表 OS 技术边缘的"原型件", 虽然诞生早但规模化推迟; Advance (3060) 才是量产成熟期。
 
 ---
 
@@ -340,7 +365,7 @@
 ### 5.3 OS 独有件 (无 Canon 对应)
 
 - **Binary Laser System + RM/LEM/LEC 模组**: OS 独创 modular 中距平台
-- **Hyper Laser ER / EXR / Heavy**: OS 独创 Experimental 超距狙击/爆发件
+- **HPER Laser ER / EXR / Heavy**: OS 独创 Experimental 超距狙击/爆发件
 - **VSPFMC**: OS 独创 VSP 增强模组 (BCS/CCS-gated)
 - **OSLargeHeavyPulseLaser (双发)**: OS 独创 Heavy Pulse 机制
 

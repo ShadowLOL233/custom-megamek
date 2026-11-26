@@ -153,87 +153,174 @@ BV 不含 ammo / crit / 爆炸风险。WSC 跟 BV 的排序**不应该脱节**�
 
 ---
 
-## 能量 — 激光主阶梯（42 件：Standard / Improve / Enhanced 变体 + 遗留 Advance）
+## 能量 — 激光主阶梯（42 件，按家族分类）
 
-每个尺寸 14 件：base / ER / Heavy ×（STD + IMP）+ Improve Pulse / ER Pulse / Heavy Pulse + Enhanced ER + Enhanced ER Pulse + 挂在 Advance 日期的"遗留"件（ER Heavy / ER Pulse / Heavy Pulse，⚠²）。
-
+> **按家族分类**（2026-11-17 重组自原大/中/小 size 分表结构）：9 大家族按**技术子族签名**切分,每家族跨 S/M/L 三 size × 若干 tier。更贴合 §14 Laser Family Rework 的家族视角,便于看单一家族的跨 size scaling。
+>
+> **9 家族件数**: Base 6 · ER 6 · Heavy 6 · Pulse 3 · ER Pulse 6 · Heavy Pulse 6 · ER Heavy 3 · Enhanced ER 3 · Enhanced ER Pulse 3 = **42 件**。
+>
 > **机制速记**：Heavy 自带 **+1 命中惩罚**（Improve Heavy 工程消除；ER Heavy 保留）；Pulse 自带 **−2 命中**；Enhanced ER 内建 **−1 命中**；Enhanced ER Pulse 推到 **−3 命中**。
 >
 > **IS 复刻** = base Laser / ER Laser 的数值与 IS 同名武器完全一致，差别仅 TechBase = OUTER_SPHERE。
 
-### 大型激光（14 件）
-| tier | 武器 | Intro | TR·SL | dmg | heat | S/M/L/E | t/c | WSC_t | WSC_c | BV | 机制 |
-|---|---|:--:|:--:|--:|--:|:--:|:--:|--:|--:|--:|---|
-| STD | Large Laser | 2805/2820/2840 | E·INT | 8 | 8 | 5/10/15/20 | 5/2 | 9 | 14 | 123 | IS 复刻 |
-| STD | ER Large Laser | 2805/2820/2840 | E·STD | 9 | 11 | 7/14/19/28 | 5/3 | 10.5 | 19.5 | 170 | 比 IS ER 大激光 +1 伤、更远 |
-| STD | Heavy Large Laser | 2805/2820/2840 | E·STD | 16 | 18 | 5/10/15/20 | 4/3 | 13 | 30 | 244 | 大型最佳吨伤；**+1 命中惩罚**，近战型 |
-| IMP | Improve Large Laser | 2900/2930/2960 | E·STD | 9 | 8 | 5/10/15/20 | 4/1 | 8 | 13 | 135 | +1 伤同热，**−1 吨 −1 crit** |
-| IMP | Improve ER Large Laser | 2900/2930/2960 | E·STD | 10 | 12 | 8/15/22/30 | 4/1 | 10 | 19 | 230 | 推射程至 30；4t / 1crit 奇瘦 |
-| IMP | Improve Heavy Large Laser | 2900/2930/2960 | E·STD | 16 | 18 | 5/10/15/20 | 4/3 | 13 | 30 | 298 | 工程消 +1 惩罚，满伤正常精度 |
-| IMP | Improve Large Pulse Laser | 2900/2930/2960 | E·STD | 9 | 10 | 4/8/12/16 | 6/2 | 11 | 17 | 130 | 全 −2 脉冲 |
-| IMP | Improve ER Large Pulse Laser | 2900/2930/2960 | E·STD | 11 | 14 | 6/14/22/30 | 6.5/4 | 13.5 | 25 | 240 | 保全 −2 脉冲 + ER 距离 |
-| IMP | Improve Heavy Large Pulse Laser | 2900/2930/2960 | **F·STD** | 13 | 14 | 5/10/15/20 | 6.5/3 | 13.5 | 24 | 240 | −2 命中射程拉回 |
-| ENH | Enhanced ER Large Laser | 3000/3025/3050 | F·STD | 11 | 14 | 8/15/22/30 | 4.5/3 | 11.5 | 24 | 260 | 内 −1 命中；1 伤换精度 + 满远程 AV |
-| ENH | Enhanced ER Large Pulse Laser | 3000/3025/3050 | **G**·STD | 14 | 18 | 6/14/22/30 | 6/4 | 15 | 31 | 350 | **−3 命中**；线内最准大脉冲（TR 独 G）|
-| ADV | ER Heavy Large Laser | 3060/3070/3080 | F·STD | 16 | 22 | 7/14/19/28 | 5/3 | 16 | 36 | 245 | Heavy 推 ER；保 +1 惩罚；**设计 ≈ IMP** |
-| ADV | ER Large Pulse Laser | 3060/3070/3080 | F·STD | 10 | 14 | 6/12/17/24 | 6.5/3 | 13.5 | 24 | 220 | −1；1 点精度换 1 档距；**设计 ≈ IMP** |
-| ADV | Heavy Large Pulse Laser | 3060/3070/3080 | F·STD | 12 | 14 | 3/6/9/12 | 6/2 | 13 | 23 | 180 | Heavy + Pulse −2，近战刀；**设计 ≈ IMP** |
+### Base Laser 系（6 件：STD + IMP）
 
-**大型激光家族 t/dmg**（期望 dmg 对基础件 = `dmg`；Heavy +1 惩罚 ×0.87；Pulse −2 ×1.40；Enhanced ER −1 ×1.20；Enhanced ER Pulse −3 ×1.55）：
-- **最省吨**：Improve ER Large Laser **1.00**、Enhanced ER Large Pulse **0.69**（−3 调整后）、Improve ER Large Pulse **0.88**（−2 调整后）、Improve Large Laser **0.89**
-- **偏贵**：Heavy Large Laser **1.44**（原始 0.81 ×1.15 ≈ 0.94；但 WSC_c 30 跟 6 crit 侧的压力对等差）、ER Large Pulse **1.35**（−1 调整后 1.12，仍属"设计 ≈ IMP"的遗留 ADV 列,下调候选）
-- **BV vs WSC 偏差警告**：Enhanced ER Large Pulse **BV 350 / WSC_t 15** = 23.3 BV/WSC_t，是家族最高；对标 Improve ER Large Pulse **240 / 13.5 = 17.8** —— 相差 5.5 BV/WSC_t 大致符合 −3 命中加成的 +40% 期望收益（17.8 × 1.4 ≈ 25）。合理。
+| tier | size | 武器 | Intro | TR·SL | dmg | heat | S/M/L/E | t/c | WSC_t | WSC_c | BV | 机制 |
+|---|---|---|:--:|:--:|--:|--:|:--:|:--:|--:|--:|--:|---|
+| STD | S | Small Laser | 2805/2820/2840 | E·INT | 3 | 1 | 1/2/3/4 | 0.5/1 | 1 | 2.5 | 9 | IS 复刻；独有 `F_NO_FIRES` 旗（其他尺寸无，待核） |
+| STD | M | Medium Laser | 2805/2820/2840 | E·INT | 5 | 3 | 3/6/9/12 | 1/1 | 2.5 | 5.5 | 46 | IS 复刻 |
+| STD | L | Large Laser | 2805/2820/2840 | E·INT | 8 | 8 | 5/10/15/20 | 5/2 | 9 | 14 | 123 | IS 复刻 |
+| IMP | S | Improve Small Laser | 2900/2930/2960 | E·STD | 4 | 1 | 1/2/3/4 | 0.5/1 | 1 | 2.5 | 10 | +1 伤 |
+| IMP | M | Improve Medium Laser | 2900/2930/2960 | E·STD | 6 | 3 | 3/6/9/12 | 1/1 | 2.5 | 5.5 | 50 | +1 伤同吨 |
+| IMP | L | Improve Large Laser | 2900/2930/2960 | E·STD | 9 | 8 | 5/10/15/20 | 4/1 | 8 | 13 | 135 | +1 伤同热，**−1 吨 −1 crit** |
 
-### 中型激光（14 件）
-| tier | 武器 | Intro | TR·SL | dmg | heat | S/M/L/E | t/c | WSC_t | WSC_c | BV | 机制 |
-|---|---|:--:|:--:|--:|--:|:--:|:--:|--:|--:|--:|---|
-| STD | Medium Laser | 2805/2820/2840 | E·INT | 5 | 3 | 3/6/9/12 | 1/1 | 2.5 | 5.5 | 46 | IS 复刻 |
-| STD | ER Medium Laser | 2805/2820/2840 | E·STD | 6 | 5 | 4/8/12/16 | 1/1 | 3.5 | 8.5 | 70 | 比 IS ER 中激光 +1 伤 |
-| STD | Heavy Medium Laser | 2805/2820/2840 | E·STD | 10 | 7 | 3/6/9/12 | 1/2 | 4.5 | 12.5 | 76 | 最佳中型吨伤；**+1 惩罚** |
-| IMP | Improve Medium Laser | 2900/2930/2960 | E·STD | 6 | 3 | 3/6/9/12 | 1/1 | 2.5 | 5.5 | 50 | +1 伤同吨 |
-| IMP | Improve ER Medium Laser | 2900/2930/2960 | E·STD | 6 | 5 | 5/10/15/20 | 1/1 | 3.5 | 8.5 | 88 | 推射程 |
-| IMP | Improve Heavy Medium Laser | 2900/2930/2960 | E·STD | 10 | 7 | 3/6/9/12 | 1/2 | 4.5 | 12.5 | 103 | 消 +1 惩罚 |
-| IMP | Improve Medium Pulse Laser | 2900/2930/2960 | E·STD | 6 | 4 | 3/5/7/10 | 2/1 | 4 | 7 | 53 | 全 −2 脉冲 |
-| IMP | Improve ER Medium Pulse Laser | 2900/2930/2960 | E·STD | 8 | 8 | 4/8/12/16 | 2/2 | 6 | 14 | 158 | 全 −2 脉冲 + ER |
-| IMP | Improve Heavy Medium Pulse Laser | 2900/2930/2960 | **F·STD** | 8 | 5 | 3/6/9/12 | 1.5/2 | 4 | 9.5 | 100 | −2 脉冲射程拉回 |
-| ENH | Enhanced ER Medium Laser | 3000/3025/3050 | F·STD | 8 | 6 | 5/10/15/20 | 1/1 | 4 | 10 | 145 | 内 −1；线内最硬中激光 |
-| ENH | Enhanced ER Medium Pulse Laser | 3000/3025/3050 | **G**·STD | 10 | 12 | 4/8/12/16 | 2/2 | 8 | 20 | 240 | **−3 命中**；线内最准中激光 |
-| ADV | ER Heavy Medium Laser | 3060/3070/3080 | F·STD | 10 | 12 | 4/8/12/16 | 2/2 | 8 | 20 | 105 | Heavy 推 ER 保 +1；**设计 ≈ IMP** |
-| ADV | ER Medium Pulse Laser | 3060/3070/3080 | F·STD | 7 | 6 | 4/7/11/14 | 2/2 | 5 | 11 | 130 | −1，1 点精度换距；**设计 ≈ IMP** |
-| ADV | Heavy Medium Pulse Laser | 3060/3070/3080 | F·STD | 7 | 5 | 2/4/5/8 | 1.5/2 | 4 | 9.5 | 75 | −2 脉冲极短距，点射件；**设计 ≈ IMP** |
+**Base Laser 系 scaling 观察**：
+- **跨 size t/dmg**：STD S 0.33 → M 0.50 → L **1.13**；IMP S 0.25 → M 0.42 → L 0.89。Large 相比 S/M 明显贵一截 (crit + heat sink 投入 + 吨位均摊)。
+- **STD → IMP 升级**：+1 伤 / 同热 / 同吨 (L 还 −1 吨 −1 crit)，BV 升 **+10-12%**。无痛升级,Improve 系完全替代 STD。
+- **BV/WSC 密度**：9-16 带，是基线武器。
+- **Intro 2805 件会在 §15 Intro Obsolete 批次里加 extinct=2885**。
 
-**中型激光家族 t/dmg**：
-- **最省**：Improve Medium Laser **0.42**（Standard tier 的中型一等公民）、Improve Heavy Medium Laser **0.45**（×1.15 惩罚调整后 ≈ 0.52）、Enhanced ER Medium Laser **0.42**（×1.2 调整后 ≈ 0.42）
-- **偏贵**：ER Heavy Medium Laser **0.80**（×1.15 惩罚调整后 0.92），"设计 ≈ IMP"遗留；Improve ER Medium Pulse **0.75**（−2 调整 0.54，合理）
-- **异常**：ER Heavy Medium Laser **BV 仅 105 对 Improve Heavy 103** — 跟同吨 WSC_t 相同、同 dmg 10，但 ER Heavy 多了 1 档射程，**BV 几乎没加价**。属 BV 低估候选（或"设计 ≈ IMP"本就该降吨）。
+### ER Laser 系（6 件：STD + IMP）
 
-### 小型激光（14 件）
-| tier | 武器 | Intro | TR·SL | dmg | heat | S/M/L/E | t/c | WSC_t | WSC_c | BV | 机制 |
-|---|---|:--:|:--:|--:|--:|:--:|:--:|--:|--:|--:|---|
-| STD | Small Laser | 2805/2820/2840 | E·INT | 3 | 1 | 1/2/3/4 | 0.5/1 | 1 | 2.5 | 9 | IS 复刻；**独有 `F_NO_FIRES` 旗**（其他尺寸无，待核）|
-| STD | ER Small Laser | 2805/2820/2840 | E·STD | 4 | 2 | 2/4/5/8 | 0.5/1 | 1.5 | 4 | 22 | 比 IS ER 小激光更伤更远 |
-| STD | Heavy Small Laser | 2805/2820/2840 | E·STD | 6 | 3 | 1/2/3/4 | 0.5/1 | 2 | 5.5 | 15 | 最佳小型吨伤；**+1 惩罚** |
-| IMP | Improve Small Laser | 2900/2930/2960 | E·STD | 4 | 1 | 1/2/3/4 | 0.5/1 | 1 | 2.5 | 10 | +1 伤 |
-| IMP | Improve ER Small Laser | 2900/2930/2960 | E·STD | 5 | 2 | 2/4/6/8 | 0.5/1 | 1.5 | 4 | 28 | +1 伤 |
-| IMP | Improve Heavy Small Laser | 2900/2930/2960 | E·STD | 6 | 3 | 1/2/3/4 | 0.5/1 | 2 | 5.5 | 19 | 消 +1 惩罚 |
-| IMP | Improve Small Pulse Laser | 2900/2930/2960 | E·STD | 3 | 2 | 2/3/5/7 | 1/1 | 2 | 4 | 17 | 全 −2 脉冲 |
-| IMP | Improve ER Small Pulse Laser | 2900/2930/2960 | E·STD | 4 | 3 | 3/5/7/10 | 1/1 | 2.5 | 5.5 | 62 | 全 −2 脉冲 + ER |
-| IMP | Improve Heavy Small Pulse Laser | 2900/2930/2960 | **F·STD** | 5 | 3 | 1/2/3/4 | 0.5/1 | 2 | 5.5 | 30 | −2 脉冲点射 |
-| ENH | Enhanced ER Small Laser | 3000/3025/3050 | F·STD | 5 | 3 | 3/5/8/10 | 0.5/1 | 2 | 5.5 | 50 | 内 −1；线内最远最准小激光 |
-| ENH | Enhanced ER Small Pulse Laser | 3000/3025/3050 | **G**·STD | 5 | 4 | 3/5/7/10 | 1/1 | 3 | 7 | 90 | **−3 命中** |
-| ADV | ER Heavy Small Laser | 3060/3070/3080 | F·STD | 6 | 4 | 2/4/5/8 | 1.5/1 | 3.5 | 7 | 26 | Heavy 推 ER 保 +1；**设计 ≈ IMP** |
-| ADV | ER Small Pulse Laser | 3060/3070/3080 | F·STD | 3 | 3 | 2/4/6/8 | 1/1 | 2.5 | 5.5 | 38 | −1，1 点精度换距；**设计 ≈ IMP** |
-| ADV | Heavy Small Pulse Laser | 3060/3070/3080 | F·STD | 4 | 3 | 1/2/3/4 | 0.5/1 | 2 | 5.5 | 22 | −2 脉冲点射；**设计 ≈ IMP** |
+| tier | size | 武器 | Intro | TR·SL | dmg | heat | S/M/L/E | t/c | WSC_t | WSC_c | BV | 机制 |
+|---|---|---|:--:|:--:|--:|--:|:--:|:--:|--:|--:|--:|---|
+| STD | S | ER Small Laser | 2805/2820/2840 | E·STD | 4 | 2 | 2/4/5/8 | 0.5/1 | 1.5 | 4 | 22 | 比 IS ER 小激光更伤更远 |
+| STD | M | ER Medium Laser | 2805/2820/2840 | E·STD | 6 | 5 | 4/8/12/16 | 1/1 | 3.5 | 8.5 | 70 | 比 IS ER 中激光 +1 伤 |
+| STD | L | ER Large Laser | 2805/2820/2840 | E·STD | 9 | 11 | 7/14/19/28 | 5/3 | 10.5 | 19.5 | 170 | 比 IS ER 大激光 +1 伤、更远 |
+| IMP | S | Improve ER Small Laser | 2900/2930/2960 | E·STD | 5 | 2 | 2/4/6/8 | 0.5/1 | 1.5 | 4 | 28 | +1 伤 |
+| IMP | M | Improve ER Medium Laser | 2900/2930/2960 | E·STD | 6 | 5 | 5/10/15/20 | 1/1 | 3.5 | 8.5 | 88 | 推射程 |
+| IMP | L | Improve ER Large Laser | 2900/2930/2960 | E·STD | 10 | 12 | 8/15/22/30 | 4/1 | 10 | 19 | 230 | 推射程至 30；**4t / 1 crit 奇瘦** |
 
-**小型激光家族 t/dmg**：小型激光 t·c 都已压到底（0.5t/1c 为主），WSC 主要被 heat 推高。t/dmg 已普遍 **0.25–0.50**，是武器中最吨效的一档。主要价值是**点射填空**（critseeker / 反步兵 / 过热耗尽机的末端火力），不作为主输出。**ER Small Pulse Laser BV 38 / dmg 3** 偏贵：WSC_t 2.5 / 3 = 0.83，跟 Improve ER Small Pulse 2.5/4 = 0.63 相比 BV-WSC 比劣势，候选 BV 下调。
+**ER Laser 系 scaling 观察**：
+- **跨 size**: STD S 0.38 → M 0.58 → L 1.17; IMP S 0.30 → M 0.58 → L 1.00。
+- **ER vs Base** (同 size 同 tier): ER 牺牲 +2-3 heat / +0-0.5t 换 +40-50% 射程 + base +1 伤。**Improve ER Large Laser 4t/1c 极度 crit-efficient**,是家族亮点。
 
-**激光主阶梯小计 42 件**：STD 9 · IMP 15 · IMP 3（原 IMP⚠¹） · ENH 6 · ADV 9（原 ADV⚠²）。SL 侧已在 2026-11-07 批次全部落回 STANDARD；intro-date / TR 侧的设计阶梯归属仍见 tier 列。
+### Heavy Laser 系（6 件：STD + IMP）
+
+| tier | size | 武器 | Intro | TR·SL | dmg | heat | S/M/L/E | t/c | WSC_t | WSC_c | BV | 机制 |
+|---|---|---|:--:|:--:|--:|--:|:--:|:--:|--:|--:|--:|---|
+| STD | S | Heavy Small Laser | 2805/2820/2840 | E·STD | 6 | 3 | 1/2/3/4 | 0.5/1 | 2 | 5.5 | 15 | 最佳小型吨伤；**+1 惩罚** |
+| STD | M | Heavy Medium Laser | 2805/2820/2840 | E·STD | 10 | 7 | 3/6/9/12 | 1/2 | 4.5 | 12.5 | 76 | 最佳中型吨伤；**+1 惩罚** |
+| STD | L | Heavy Large Laser | 2805/2820/2840 | E·STD | 16 | 18 | 5/10/15/20 | 4/3 | 13 | 30 | 244 | 大型最佳吨伤；**+1 惩罚** |
+| IMP | S | Improve Heavy Small Laser | 2900/2930/2960 | E·STD | 6 | 3 | 1/2/3/4 | 0.5/1 | 2 | 5.5 | 19 | 消 +1 惩罚 |
+| IMP | M | Improve Heavy Medium Laser | 2900/2930/2960 | E·STD | 10 | 7 | 3/6/9/12 | 1/2 | 4.5 | 12.5 | 103 | 消 +1 惩罚 |
+| IMP | L | Improve Heavy Large Laser | 2900/2930/2960 | E·STD | 16 | 18 | 5/10/15/20 | 4/3 | 13 | 30 | 298 | 工程消 +1 惩罚，满伤正常精度 |
+
+**Heavy Laser 系 scaling 观察**：
+- **跨 size** (Heavy +1 罚 ×1.15 调整后): S 0.38 → M 0.52 → L 0.94。
+- **伤害密度**: 每 size 都是"最大 damage/t"件 (S 12 dmg/t / M 10 dmg/t / L 4 dmg/t)。
+- **STD → IMP 升级**: 核心 = **消除 +1 命中罚**,同数值 BV +24-27%。Improve Heavy = **纯精度升级**。
+- **⚠️ OP 风险**: **Heavy Medium Laser (STD, BV 76)** 和 **Improve Heavy Medium Laser (BV 103)** 在中型 Mek build 中几乎永选件。
+- **§14 Block A 影响**: 该家族维持 canon 定位(伤害换射程+精度+热),无数值改动。拆分的"Heavy Pulse"系见下。
+
+### Pulse Laser 系（3 件，Improve tier 唯一存在）
+
+| tier | size | 武器 | Intro | TR·SL | dmg | heat | S/M/L/E | t/c | WSC_t | WSC_c | BV | 机制 |
+|---|---|---|:--:|:--:|--:|--:|:--:|:--:|--:|--:|--:|---|
+| IMP | S | Improve Small Pulse Laser | 2900/2930/2960 | E·STD | 3 | 2 | 2/3/5/7 | 1/1 | 2 | 4 | 17 | 全 −2 脉冲 |
+| IMP | M | Improve Medium Pulse Laser | 2900/2930/2960 | E·STD | 6 | 4 | 3/5/7/10 | 2/1 | 4 | 7 | 53 | 全 −2 脉冲 |
+| IMP | L | Improve Large Pulse Laser | 2900/2930/2960 | E·STD | 9 | 10 | 4/8/12/16 | 6/2 | 11 | 17 | 130 | 全 −2 脉冲 |
+
+**Pulse Laser 系观察**：
+- **缺 Introductory 对应件**：canon IS SPL/MPL/LPL 在 §15 Intro Obsolete 批次里新建 (OS<Small/Medium/Large>PulseLaser,Intro 2609,extinct 2885)。当前代码不存在。
+- **t/dmg** (−2 调整 ×1.40): S 0.48 → M 0.48 → L 0.87 — S/M 几乎持平,Large 相对差但符合 Pulse 系工程边界。
+- **定位**: 精度件,牺牲射程换 −2 toHit。
+
+### ER Pulse Laser 系（6 件：IMP + ADV Legacy）
+
+| tier | size | 武器 | Intro | TR·SL | dmg | heat | S/M/L/E | t/c | WSC_t | WSC_c | BV | 机制 |
+|---|---|---|:--:|:--:|--:|--:|:--:|:--:|--:|--:|--:|---|
+| IMP | S | Improve ER Small Pulse Laser | 2900/2930/2960 | E·STD | 4 | 3 | 3/5/7/10 | 1/1 | 2.5 | 5.5 | 62 | 全 −2 脉冲 + ER |
+| IMP | M | Improve ER Medium Pulse Laser | 2900/2930/2960 | E·STD | 8 | 8 | 4/8/12/16 | 2/2 | 6 | 14 | 158 | 全 −2 脉冲 + ER |
+| IMP | L | Improve ER Large Pulse Laser | 2900/2930/2960 | E·STD | 11 | 14 | 6/14/22/30 | 6.5/4 | 13.5 | 25 | 240 | 全 −2 脉冲 + ER 距离 |
+| ADV | S | ER Small Pulse Laser | 3060/3070/3080 | F·STD | 3 | 3 | 2/4/6/8 | 1/1 | 2.5 | 5.5 | 38 | −1，1 点精度换距；**设计 ≈ IMP** |
+| ADV | M | ER Medium Pulse Laser | 3060/3070/3080 | F·STD | 7 | 6 | 4/7/11/14 | 2/2 | 5 | 11 | 130 | −1，1 点精度换距；**设计 ≈ IMP** |
+| ADV | L | ER Large Pulse Laser | 3060/3070/3080 | F·STD | 10 | 14 | 6/12/17/24 | 6.5/3 | 13.5 | 24 | 220 | −1；1 点精度换 1 档距；**设计 ≈ IMP** |
+
+**ER Pulse Laser 系观察**：
+- **IMP vs ADV Legacy 对比**: Improve ER Pulse (dmg +1, t 稍重, 保全 −2) **碾压** ADV "Legacy" ER Pulse (dmg −1, t 稍轻, 精度降至 −1)。ADV 行是"设计 ≈ IMP"遗留。
+- **§14 Block B 影响**: OS ER Pulse Large 射程将改为对标 **Clan Large Pulse (6/14/20)**。EXR Pulse Large 新件 (7/15/23) 对标 Clan ER Large Pulse。ADV Legacy 件可能被 §14 EXR Pulse 替代。
+
+### Heavy Pulse Laser 系（6 件：IMP + ADV Legacy; 待 §14 加双发机制）
+
+| tier | size | 武器 | Intro | TR·SL | dmg | heat | S/M/L/E | t/c | WSC_t | WSC_c | BV | 机制 |
+|---|---|---|:--:|:--:|--:|--:|:--:|:--:|--:|--:|--:|---|
+| IMP | S | Improve Heavy Small Pulse Laser | 2900/2930/2960 | F·STD | 5 | 3 | 1/2/3/4 | 0.5/1 | 2 | 5.5 | 30 | −2 脉冲点射 |
+| IMP | M | Improve Heavy Medium Pulse Laser | 2900/2930/2960 | F·STD | 8 | 5 | 3/6/9/12 | 1.5/2 | 4 | 9.5 | 100 | −2 脉冲射程拉回 |
+| IMP | L | Improve Heavy Large Pulse Laser | 2900/2930/2960 | F·STD | 13 | 14 | 5/10/15/20 | 6.5/3 | 13.5 | 24 | 240 | −2 命中射程拉回 |
+| ADV | S | Heavy Small Pulse Laser | 3060/3070/3080 | F·STD | 4 | 3 | 1/2/3/4 | 0.5/1 | 2 | 5.5 | 22 | −2 脉冲点射；**设计 ≈ IMP** |
+| ADV | M | Heavy Medium Pulse Laser | 3060/3070/3080 | F·STD | 7 | 5 | 2/4/5/8 | 1.5/2 | 4 | 9.5 | 75 | −2 脉冲极短距；**设计 ≈ IMP** |
+| ADV | L | Heavy Large Pulse Laser | 3060/3070/3080 | F·STD | 12 | 14 | 3/6/9/12 | 6/2 | 13 | 23 | 180 | Heavy + Pulse −2，近战刀；**设计 ≈ IMP** |
+
+**Heavy Pulse Laser 系观察**：
+- **§14 Block A pending**: 该家族将获得 UAC-style 双发机制 (single-roll double-tap, nat 2 jam, BV ×1.30) + 命名调整 "Heavy Large Pulse → **Large Heavy Pulse**" (Large 做形容词)。
+- **IMP vs ADV 对比**: Improve Heavy Pulse (消 +1 罚) **碾压** ADV Heavy Pulse (保 +1 罚)。ADV 行是"设计 ≈ IMP"遗留。
+
+### ER Heavy Laser 系（3 件：ADV Legacy）
+
+| tier | size | 武器 | Intro | TR·SL | dmg | heat | S/M/L/E | t/c | WSC_t | WSC_c | BV | 机制 |
+|---|---|---|:--:|:--:|--:|--:|:--:|:--:|--:|--:|--:|---|
+| ADV | S | ER Heavy Small Laser | 3060/3070/3080 | F·STD | 6 | 4 | 2/4/5/8 | 1.5/1 | 3.5 | 7 | 26 | Heavy 推 ER 保 +1；**设计 ≈ IMP** |
+| ADV | M | ER Heavy Medium Laser | 3060/3070/3080 | F·STD | 10 | 12 | 4/8/12/16 | 2/2 | 8 | 20 | 105 | Heavy 推 ER 保 +1；**设计 ≈ IMP** |
+| ADV | L | ER Heavy Large Laser | 3060/3070/3080 | F·STD | 16 | 22 | 7/14/19/28 | 5/3 | 16 | 36 | 245 | Heavy 推 ER 保 +1；**设计 ≈ IMP** |
+
+**ER Heavy Laser 系观察**：
+- **⚠️ BV 低估标记**: ER Heavy Medium (BV 105) 跟 Improve Heavy Medium (BV 103) 几乎同 BV,但 ER Heavy 多 1 档射程。**BV 低估候选 → 调至 ~145**。
+- **"设计 ≈ IMP" 遗留**: 全家族 3 件均标记该状态,与 Improve Heavy 系数值接近(保 +1 罚)。候选 intro 降至 Improve 带 (2900)。
+
+### Enhanced ER Laser 系（3 件，OS 独有，ENH tier）
+
+> **Pending rename → EXR Laser 系列 (2026-11-17)**: 该家族将 rename 为 `EXR Large/Medium/Small Laser`, 定位重设为**高伤+高射+低热+大吨位大 crit+Gauss-式殉爆**, 去掉 -1 命中加成。详见 `OS_LASER_REWORK_DRAFT.md` §C.3 + 落实后数值 `OS_WEAPONS_POST_REWORK_SNAPSHOT.md` §1.7。本段只记录**当前代码数值**。
+
+
+| tier | size | 武器 | Intro | TR·SL | dmg | heat | S/M/L/E | t/c | WSC_t | WSC_c | BV | 机制 |
+|---|---|---|:--:|:--:|--:|--:|:--:|:--:|--:|--:|--:|---|
+| ENH | S | Enhanced ER Small Laser | 3000/3025/3050 | F·STD | 5 | 3 | 3/5/8/10 | 0.5/1 | 2 | 5.5 | 50 | 内 −1；线内最远最准小激光 |
+| ENH | M | Enhanced ER Medium Laser | 3000/3025/3050 | F·STD | 8 | 6 | 5/10/15/20 | 1/1 | 4 | 10 | 145 | 内 −1；线内最硬中激光 |
+| ENH | L | Enhanced ER Large Laser | 3000/3025/3050 | F·STD | 11 | 14 | 8/15/22/30 | 4.5/3 | 11.5 | 24 | 260 | 内 −1 命中；1 伤换精度 + 满远程 AV |
+
+**Enhanced ER Laser 系观察**：
+- **OS 独有**：无 canon 对应件,是 OS 技术成熟期 "ER + 精度 −1" 升级线。
+- **t/dmg** (−1 调整 ×1.20): S 0.33 → M 0.42 → L 0.87。Large 偏贵但差距可接受。
+- **跟 §14 EXR 的关系**: §14 新 EXR Laser (dmg +1 + 更远 + 2× 吨位 / 3× crit 代价) 与本家族**并存**,不替代。**Enhanced ER = "轻量化 ER"**,**EXR = "重装化 ER"**。
+
+### Enhanced ER Pulse Laser 系（3 件，OS 独有，ENH tier）
+
+> **Pending rename only → EXR Pulse Laser 系列 (2026-11-17)**: 该家族将 rename 为 `EXR Large/Medium/Small Pulse Laser`, **数值和定位调整 pending** (本轮仅 rename, 具体数值重设后续讨论)。详见 `OS_LASER_REWORK_DRAFT.md` §C.3 + `OS_WEAPONS_POST_REWORK_SNAPSHOT.md` §1.8。本段只记录**当前代码数值**。
+
+
+| tier | size | 武器 | Intro | TR·SL | dmg | heat | S/M/L/E | t/c | WSC_t | WSC_c | BV | 机制 |
+|---|---|---|:--:|:--:|--:|--:|:--:|:--:|--:|--:|--:|---|
+| ENH | S | Enhanced ER Small Pulse Laser | 3000/3025/3050 | **G**·STD | 5 | 4 | 3/5/7/10 | 1/1 | 3 | 7 | 90 | **−3 命中** |
+| ENH | M | Enhanced ER Medium Pulse Laser | 3000/3025/3050 | **G**·STD | 10 | 12 | 4/8/12/16 | 2/2 | 8 | 20 | 240 | **−3 命中**；线内最准中激光 |
+| ENH | L | Enhanced ER Large Pulse Laser | 3000/3025/3050 | **G**·STD | 14 | 18 | 6/14/22/30 | 6/4 | 15 | 31 | 350 | **−3 命中**；线内最准大脉冲（TR 独 G）|
+
+**Enhanced ER Pulse Laser 系观察**：
+- **TR 独 G**: 整个激光主阶梯仅这 3 件挂 TR·G (Experimental 工艺的 Advance 应用),技术门槛最高。
+- **−3 命中**: 全文档最精准激光系,期望伤害 ×1.55。
+- **t/dmg**: S 0.39 → M 0.27 → L 0.69。**Medium 全文档最吨效激光件**。
+- **BV 密度**: Enhanced ER Large Pulse **350 BV / WSC_t 15 = 23.3** 家族最高,合理反映 −3 命中的 +55% 期望收益。
+
+---
+
+### 42 件激光主阶梯小计 + 跨家族比较
+
+**件数汇总**: Base 6 + ER 6 + Heavy 6 + Pulse 3 + ER Pulse 6 + Heavy Pulse 6 + ER Heavy 3 + Enhanced ER 3 + Enhanced ER Pulse 3 = **42**
+
+**Tier 分布**: STD 9 · IMP 18 · ENH 6 · ADV 9。SL 侧已在 2026-11-07 批次全部落回 STANDARD；intro-date / TR 侧的设计阶梯归属仍见 tier 列。
+
+**跨家族 scaling 共识**:
+- **Small** (全家族 S size): 普遍 t/dmg **0.25-0.50**,是全文档最吨效档,但 absolute damage 低 (≤6),定位是 **critseeker / 反步兵 / 热耗尽机末端填空**
+- **Medium** (全家族 M size): 普遍 t/dmg **0.42-0.80**,**是中型 Mek 的主力武器带** (canon meta 特性,OS 遵循)
+- **Large** (全家族 L size): 普遍 t/dmg **0.69-1.17**,**吨伤效率最差**,但 absolute damage (9-16 dmg) 和射程 (15-30 格) 是重型 Mek 必需的输出平台
 
 **⚠¹** `Improve Heavy Pulse (S/M/L)`：intro 日期符合 Improve（2900–2960），但 `SimpleTechLevel` 旧为 **ADVANCED**（其他 10 件 Improve-系均 STANDARD）→ **已落地（2026-11-07）**：SL 降 STANDARD。TR 本轮不动，intro-date 也不动，仅 SL 更新。
 
 **⚠²** `ER Heavy (S/M/L) · ER Pulse 无前缀 (S/M/L) · Heavy Pulse 无前缀 (S/M/L)`：intro 挂在 Advance 带（3060–3080），但设计概念全部是"两件 Standard-tier 工程的组合"（Heavy+ER / Pulse+ER / Heavy+Pulse），应当是 Improve-tier → **SL 已落地（2026-11-07）降 STANDARD**；TR 本轮不动，intro-date 也不动，仅 SL 更新（intro/TR 清理仍待后续批次）。
 
 **数值订正 vs 旧版文档**：旧版把 Enhanced ER Large Laser 的 crit 标 4，代码实际 **3**；OSImproveERLaserLarge 的 S/M/L/E 旧版标 7/14/19/28、代码实际 **8/15/22/30**，吨 4t（非 4.5t）、crit 1（非 3）。旧版若干脉冲行缺 ext 列。
+
+---
 
 ## 能量 — PPC（15 件）
 

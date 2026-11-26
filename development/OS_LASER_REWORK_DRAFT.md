@@ -37,12 +37,12 @@
   - 3 可选模组 (全 2t/2c, Advance, TR F, 3060/3070/3080): **RM / LEM / LEC**
   - 互斥关系: **RM ⊥ LEM** (都改武器光学); LEC 跟二者兼容
 - **高能激光系** (Experimental tier, 3 变体)
-  - **Hyper Laser (ER)** 28 dmg / 32 heat / 12-24-36-50 / 8t 6c / BV 900
-  - **Hyper Laser EXR** (新) 24 / 28 / **14-28-42-60** / 8t 6c / BV 780 — 延伸射程 + 降功率
-  - **Hyper Laser Heavy** (新) 36 / 32 / **8-16-24-32** / 10t 7c / BV 1050 — 近距 punch
+  - **Large HPER Laser (base)** 28 dmg / 32 heat / 12-24-36-50 / 8t 6c / BV 900
+  - **Large HPER Laser Extended** (新) 24 / 28 / **14-28-42-60** / 8t 6c / BV 780 — 延伸射程 + 降功率
+  - **Large HPER Laser Close** (新) 36 / 32 / **8-16-24-32** / 10t 7c / BV 1050 — 近距 punch
   - 必需: HSM (2t/2c) + C-2500 Combat Computer Core (1t/2c)
   - **BCS 网络激活精度**: ER -1 全距 / EXR Long -1 Ext -2 / Heavy Short -2 Med -1; 不入网零加成
-- **删除**: ER Binary / ER Trinary (职能并入 Hyper Laser)
+- **删除**: ER Binary / ER Trinary (职能并入 HPER Laser)
 - **推迟**: Hyper PPC → 走 "Heavy PPC 超重 mech 演化" 独立批次
 
 ### A.2 三模组规格
@@ -68,8 +68,8 @@
 | **P1** | 3 个 MiscType 模组 + 挂载约束 | Medium |
 | **P2** | Binary/Trinary handler 剥 Resonance 改 RM 触发 | Medium |
 | **P3** | LEM handler (绕过装甲 reduction) + LEC handler (充能状态机) | Medium-high |
-| **P4a** | Hyper Laser 新 2 变体 (EXR + Heavy) 武器类 | Low |
-| **P4b** | 删 Hyper Laser `-1` 内建精度, 换为 BCS 网络条件精度 block | Medium |
+| **P4a** | HPER Laser 新 2 变体 (EXR + Heavy) 武器类 | Low |
+| **P4b** | 删 HPER Laser `-1` 内建精度, 换为 BCS 网络条件精度 block | Medium |
 | **P4c** | TestMek 构造期 HSM + C-2500 强制校验 | Medium |
 | **P4d** | HSM 兼容范围扩展到三 Hyper 变体 | Low |
 | **P4e** | equipmentmessages.properties 文案 | Low |
@@ -84,7 +84,7 @@
 
 ### B.1 Driver 与现状
 
-§12 Hyper Laser + 集束 lasers 引入 5 件 linking-dependent 模组 (HSM / C-2500 / RM / LEM / LEC)。
+§12 HPER Laser + 集束 lasers 引入 5 件 linking-dependent 模组 (HSM / C-2500 / RM / LEM / LEC)。
 现 MML 只有单一 "unit invalid" label (`StatusBar.java:232`), 无 per-component 粒度 → 玩家无法定位
 故障槽。没有 per-cell UX 支撑, §12 构造期 gate 会 silent failure。
 
@@ -172,17 +172,52 @@ Requires `ValidationFinding` 带 `List<RepairAction>`。A+B 实战验证后再�
 
 (Medium / Small 按 Clan 对标件 scaling, 详见 SNAPSHOT 文档)
 
-### C.3 Block C — EXR Laser 家族 (新加 Enhanced tier)
+### C.3 Block C — Enhanced ER 系列 rename 为 EXR + 定位重设 (2026-11-17 修订)
 
-**定位**: 超越 Clan ER L, 代价 2× 吨位 / 3× crit。**不含** Heavy / VSP / 普通 Pulse 以外的变体。
+**修订背景 (2026-11-17)**: 原方案 "新加 EXR 家族" 跟后续"HPER Laser 家族 (原 Hyper Laser)"的命名冲突,且重复 Enhanced ER 的生态位。本轮收敛为:
+- **原 Enhanced ER Laser 系列 rename 为 EXR Laser 系列** (命名风格: `EXR + size + Laser`, 对应内部类 `OSEXRLargeLaser` / `OSEXRMediumLaser` / `OSEXRSmallLaser`)
+- **定位重设**: 从原 Enhanced ER 的"-1 命中加成" **转为** "高伤 (激光范畴内) + 高射程 + 低热 + 大吨位大 crit 代价 + Gauss-式殉爆"
+- 去掉 -1 命中加成 (该签名废弃)
+- 加 `F_EXPLOSIVE` 殉爆机制 (Large / Medium 加, Small 不加)
+- **Enhanced ER Pulse 系列同步 rename 为 EXR Pulse Laser 系列**, 但本轮**仅 rename**, 数值和定位调整 pending (待后续处理)
 
-| 武器 | dmg | heat | 射程 | toHit | **t/c** | 对标 |
-|---|---|---|---|---|---|---|
-| **OS EXR Laser Large** | **11** | 12 | **8/15/27** | 0 | **8t/3c** | 超越 Clan ER Large (10/12/7-14-25/4t/1c) — +1 dmg, +2-3 格射程, 2× 吨位 / 3× crit |
-| **OS EXR Laser Medium** | **8** | 5 | **6/12/18** | 0 | **3t/2c** | 超越 Clan ER Medium (7/5/5-10-15/1t/1c) — +1 dmg, +3 格, 3× 吨位 / 2× crit |
-| **OS EXR Laser Small** | **6** | 2 | **3/5/7** | 0 | **1.5t/2c** | 超越 Clan ER Small (5/2/2-4-5/0.5t/1c) — +1 dmg, +1-2 格, 3× 吨位 / 2× crit |
+**EXR Laser 数值**:
 
-**叙事**: EXR 用更大的激光器 + 更长光学路径 + 更厚散热 → 吨位/crit 代价远超氏族 ER, 但物理超越。符合 §0 "OS indigenous 技术 + 工程复杂度换性能" 设计哲学。
+| 武器 | dmg | heat | 射程 | toHit | **t/c** | **BV** | **殉爆** | 变化 (vs 原 Enhanced ER) |
+|---|---|---|---|---|---|---|---|---|
+| **EXR Large Laser** | **12** | **10** | **9/17/28/38** | **0** (去 -1) | **8 / 3** | ~**320** | **10 dmg + 2d6 crit** | +1 dmg / -4 heat / 射程 +1/+2/+6/+8 / +3.5t / 持平 crit / +60 BV |
+| **EXR Medium Laser** | **9** | **5** | **5/11/17/24** | **0** (去 -1) | **2 / 2** | ~**170** | **5 dmg + 1d6 crit** | +1 dmg / -1 heat / 射程 持平/+1/+2/+4 / +1t / +1c / +25 BV |
+| **EXR Small Laser** | **6** | **2** | **3/6/10/14** | **0** (去 -1) | **1 / 2** | ~**65** | **无** (Small 激光 scale 不符殉爆) | +1 dmg / -1 heat / 射程 持平/+1/+2/+4 / +0.5t / +1c / +15 BV |
+
+**殉爆机制细节** (类 Gauss `F_EXPLOSIVE`):
+- crit hit 命中 EXR Laser 槽位 → 触发 internal explosion
+- Large: **10 dmg internal + 2d6 额外 crit roll**
+- Medium: **5 dmg internal + 1d6 额外 crit roll**
+- Small: 不加殉爆 (激光介质 scale 过小)
+- 叙事: EXR 的"更为先进的冷却与热排系统" = 精密液冷管路 + 激光二极管高压过冷却;crit hit 下易冷却剂泄漏 + 激光介质殉爆
+
+**EXR 对标 Clan ER Large 验证**:
+
+| 维度 | Clan ER Large | **新 EXR Large** |
+|---|---|---|
+| dmg | 10 | **12** (+2) |
+| heat | 12 | **10** (-2) |
+| range | 8/15/25 | **9/17/28** (+1/+2/+3) |
+| t/c | 4 / 1 | **8 / 3** (+100% 吨位 / +200% crit) |
+| BV | 248 | **~320** |
+| BV/WSC_t | 24.8 | **24.6** (公平定价) |
+| 殉爆 | 无 | **10 dmg** |
+
+**EXR vs OS ER PPC 对比** (保持 ER PPC 存在空间):
+- EXR Large 综合碾压 ER PPC (伤 / 热 / 射程 / min range 均优), 但:
+  - 吨位 +1t (7 vs 8t)
+  - BV +91 (229 vs 320)
+  - 殉爆风险 (ER PPC 无)
+  - ER PPC 可配 PPC Capacitor 增强到 15/20 dmg
+  - ER PPC 是 Standard tier (2805), EXR 是 Enhanced tier (3000) — 200 年早期优势
+- 两者不同 tier 不直接竞争, 玩家选择矩阵成立
+
+**叙事**: EXR = "以吨位和 crit 换取更为先进的冷却与热排系统"。精密液冷激光二极管 + 过冷却光学腔 → 低热 + 高伤 + 长射三重优势, 代价是双倍吨位、三倍 crit 占位, 以及冷却管路被 crit 时的殉爆风险。
 
 ### C.4 Block D — VSP Laser (新加 Enhanced tier, 单件 + 可加装模组)
 
@@ -245,7 +280,7 @@ Focus 段: +2 dmg / +1 toHit 加成 / +3 heat; 衰减段: -2 dmg / toHit 变差 
 |---|---|---|
 | **P1** | Heavy Pulse 双发: 3 件武器类 + handler + mode switch + jam + BV ×1.30 | Medium |
 | **P2** | ER Pulse 射程数据重调 + EXR Pulse 新建 3 件 | Low-Medium |
-| **P3** | EXR Laser 家族新建 3 件 | Low |
+| **P3** | **Enhanced ER Laser 系列重命名为 EXR + 定位重设 + 殉爆** (2026-11-17 修订, 不再是"新建"): 3 件 rename `OSEnhancedERLaser* → OSEXR*Laser`, 数值更新 (见 §C.3), 加 `F_EXPLOSIVE` flag + explosion dmg; Enhanced ER Pulse → EXR Pulse Laser 仅 rename | Medium |
 | **P4** | VSP Laser 基础 3 件 | Low-Medium |
 | **P5** | VSPFMC 模组: MiscType + handler + BCS+CCS gating + Fire Mode | Medium |
 | **P6** | MML lint + unit test + playtest | Low |
@@ -339,7 +374,7 @@ Focus 段: +2 dmg / +1 toHit 加成 / +3 heat; 衰减段: -2 dmg / toHit 变差 
 | S2 | **§D P1** — 现有 9 件 Intro 武器加 extinct 2885 | 独立, 1 session 内完 |
 | S3 | **§D P3** — 新建 13 件 Intro 武器 | 独立 |
 | S4-5 | **§A P1-P3** — 集束激光系 3 模组 + 剥 Resonance + handler | §B Phase A 完成后启动 |
-| S6-7 | **§A P4a-e** — Hyper Laser 3 变体 | 承 S4-5 |
+| S6-7 | **§A P4a-e** — HPER Laser 3 变体 | 承 S4-5 |
 | S8 | **§C P1** — Heavy Pulse 双发 | §B Phase A 完成后启动 |
 | S9 | **§C P2-P3** — ER/EXR Pulse + EXR Laser | 独立 |
 | S10 | **§C P4-P5** — VSP + VSPFMC | 独立 |
