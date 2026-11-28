@@ -68,19 +68,26 @@
 | OSImprovePulseLaserMedium | 7 | 4 | 2/5/8 | -2 | 2t / 1c |
 | OSImprovePulseLaserLarge | 10 | 10 | 3/8/12 | -2 | 7t / 2c |
 
-### 1.5 ER Laser 系列
+### 1.5 ER Laser 系列（2026-11-17 决议修订）
+
+**身份标签**（决议 1b）：
+- **ER Large** 是 canon IS ER 舶来技术，STD tier 2805
+- **Improve ER Small/Medium/Large** 是 **OS 本土 Improve 同期首创**，无对应 STD tier
+- 原 STD ER Small/Medium 删除
+
+**Improve ER 签名**：**长射高伤低热** —— dmg 保持（给 EXR 留 +dmg 空间）、-1~2 heat、推 Ext range
+**Improve ER Large crit**：4t/1c → **4t/2c**（crit-light 签名保留但去"奇瘦"）
 
 | 武器 | dmg | heat | 射程 | toHit | t/c | tier |
 |---|---|---|---|---|---|---|
-| OSERLaserSmall | 4 | 1 | 1/3/4 | 0 | 0.5t / 1c | Standard |
-| OSERLaserMedium | 7 | 5 | 4/8/12 | 0 | 1t / 1c | Standard |
-| OSERLaserLarge | 10 | 12 | 7/14/19 | 0 | 5t / 2c | Standard |
-| OSImproveERLaserSmall | 4 | 1 | 2/4/5 | 0 | 0.5t / 1c | Improve |
-| OSImproveERLaserMedium | 7 | 4 | 5/10/15 | 0 | 1t / 1c | Improve |
-| OSImproveERLaserLarge | 10 | 10 | 7/14/22 | 0 | 4t / 1c | Improve |
-| OSEnhancedERLaserSmall | 5 | 1 | 2/4/6 | 0 | 0.5t / 1c | Enhanced |
-| OSEnhancedERLaserMedium | 8 | 4 | 5/11/17 | 0 | 1t / 1c | Enhanced |
-| OSEnhancedERLaserLarge | 10 | 10 | 7/15/24 | 0 | 4t / 1c | Enhanced |
+| OSERLaserLarge | 9 | 11 | 7/14/19 | 0 | 5t / 3c | Standard (canon IS ER 舶来) |
+| OSImproveERLaserSmall | 5 | **1** | **2/4/6** | 0 | 0.5t / 1c | Improve (OS 本土首现) |
+| OSImproveERLaserMedium | 6 | **4** | **5/11/17** | 0 | 1t / 1c | Improve (OS 本土首现) |
+| OSImproveERLaserLarge | 10 | **10** | **8/16/24** | 0 | **4t / 2c** | Improve (OS 本土首现) |
+
+Ext range（Improve ER 系）：S 10 / M 23 / L 32（完整 S/M/L/E 见 `OS_WEAPONS_VALUES_AND_MECHANICS.md` §ER Laser 系）
+
+**跟 Enhanced ER rebrand 为 EXR 的关系**（§1.7）：原 §1.5 列的 `OSEnhancedER*Laser` 三件在 11-17（再续）rebrand 为 `OSEXR*Laser` + 定位重设（高伤殉爆），完整条目见 §1.7。**本节不再列 EXR 行以避免 duplicate**。
 
 ### 1.6 ER Pulse Laser (改) — 对标 Clan Pulse
 

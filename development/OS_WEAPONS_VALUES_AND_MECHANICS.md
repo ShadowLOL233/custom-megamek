@@ -180,20 +180,30 @@ BV 不含 ammo / crit / 爆炸风险。WSC 跟 BV 的排序**不应该脱节**�
 - **BV/WSC 密度**：9-16 带，是基线武器。
 - **Intro 2805 件会在 §15 Intro Obsolete 批次里加 extinct=2885**。
 
-### ER Laser 系（6 件：STD + IMP）
+### ER Laser 系（4 件：STD L + IMP S/M/L — 2026-11-17 决议修订）
+
+**身份标签**（2026-11-17 决议 1b）：
+- **STD ER Large** 是 canon IS ER 舶来技术，2805 同代
+- **Improve ER Small/Medium/Large** 是 **OS 本土 Improve 同期首创**（2900），没有对应 STD tier——OS 本土的 Small/Medium ER 版本直接以 Improve 形态出现（canon IS 的 ER Small/Medium 是 3058 之后才量产，OS 本土技术路线是在 Improve 同期用自己的工程把 ER 推到 Small/Medium 尺寸）
+- 原 "STD tier ER Small/Medium" 删除
+
+**Improve ER 签名**（2026-11-17 决议 2a）：**"长射高伤低热"** 签名落实为 **保持 dmg + 全线 -1~2 heat + 推 Ext range**，不提伤（给 EXR 留 +dmg 签名空间）
+
+**Improve ER Large crit 调整**（2026-11-17 决议 3b）：**4t/1c → 4t/2c**，保留 "crit-light" 签名但去掉"奇瘦"。梯度：STD 3c → IMP 2c → ENH (EXR) 3c，EXR 加殉爆换 3c 合理。
 
 | tier | size | 武器 | Intro | TR·SL | dmg | heat | S/M/L/E | t/c | WSC_t | WSC_c | BV | 机制 |
 |---|---|---|:--:|:--:|--:|--:|:--:|:--:|--:|--:|--:|---|
-| STD | S | ER Small Laser | 2805/2820/2840 | E·STD | 4 | 2 | 2/4/5/8 | 0.5/1 | 1.5 | 4 | 22 | 比 IS ER 小激光更伤更远 |
-| STD | M | ER Medium Laser | 2805/2820/2840 | E·STD | 6 | 5 | 4/8/12/16 | 1/1 | 3.5 | 8.5 | 70 | 比 IS ER 中激光 +1 伤 |
 | STD | L | ER Large Laser | 2805/2820/2840 | E·STD | 9 | 11 | 7/14/19/28 | 5/3 | 10.5 | 19.5 | 170 | 比 IS ER 大激光 +1 伤、更远 |
-| IMP | S | Improve ER Small Laser | 2900/2930/2960 | E·STD | 5 | 2 | 2/4/6/8 | 0.5/1 | 1.5 | 4 | 28 | +1 伤 |
-| IMP | M | Improve ER Medium Laser | 2900/2930/2960 | E·STD | 6 | 5 | 5/10/15/20 | 1/1 | 3.5 | 8.5 | 88 | 推射程 |
-| IMP | L | Improve ER Large Laser | 2900/2930/2960 | E·STD | 10 | 12 | 8/15/22/30 | 4/1 | 10 | 19 | 230 | 推射程至 30；**4t / 1 crit 奇瘦** |
+| IMP | S | Improve ER Small Laser | 2900/2930/2960 | E·STD | 5 | **1** | **2/4/6/10** | 0.5/1 | 1.5 | 4 | ~32† | OS 本土首现；低热长 Ext |
+| IMP | M | Improve ER Medium Laser | 2900/2930/2960 | E·STD | 6 | **4** | **5/11/17/23** | 1/1 | 3.5 | 8.5 | ~95† | OS 本土首现；低热推射程 |
+| IMP | L | Improve ER Large Laser | 2900/2930/2960 | E·STD | 10 | **10** | **8/16/24/32** | **4/2** | 10 | 19 | ~245† | 低热推射程；crit-light **4t/2c** |
 
-**ER Laser 系 scaling 观察**：
-- **跨 size**: STD S 0.38 → M 0.58 → L 1.17; IMP S 0.30 → M 0.58 → L 1.00。
-- **ER vs Base** (同 size 同 tier): ER 牺牲 +2-3 heat / +0-0.5t 换 +40-50% 射程 + base +1 伤。**Improve ER Large Laser 4t/1c 极度 crit-efficient**,是家族亮点。
+† **BV 待 BV calculator 重算**（粗估 +4~15 vs 原值，反映 heat/range/crit 调整）；WSC_t/WSC_c 也待重算
+
+**ER Laser 系 scaling 观察**（修订后）：
+- **IMP 内跨 size**：待 BV 重算后更新（粗估 S 0.21~0.25 → M 0.43~0.48 → L 0.95~1.00，比修订前略松）
+- **Improve ER 跨 vs STD ER Large**：+1 dmg / **-1 heat** / -1t / **-1c** / 推 Ext +4 — IMP 对 STD Large 是 pure uplift（跟 2a 决议 "长射高伤低热" 一致，这里 dmg 的 +1 是 vs STD L 而非对 IMP 内 baseline 加）
+- **Improve ER vs EXR**（Enhanced tier，详 §EXR 家族）：EXR 全线 **+1~2 dmg**（Small +1 / Medium +3 / Large +2）+ 推射程 + 加殉爆 + 大 t/c 代价；Improve ER 的 +dmg 签名 **不与 EXR 竞争**，两者凭 "低热长射 (IMP)" vs "高伤殉爆 (ENH)" 分工
 
 ### Heavy Laser 系（6 件：STD + IMP）
 
