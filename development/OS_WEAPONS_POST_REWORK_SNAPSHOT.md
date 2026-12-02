@@ -68,22 +68,26 @@
 | OSImprovePulseLaserMedium | 7 | 4 | 2/5/8 | -2 | 2t / 1c |
 | OSImprovePulseLaserLarge | 10 | 10 | 3/8/12 | -2 | 7t / 2c |
 
-### 1.5 ER Laser 系列（2026-11-17 决议修订）
+### 1.5 ER Laser 系列（2026-11-17 决议链 1b/2a/3b/四续修订）
 
 **身份标签**（决议 1b）：
 - **ER Large** 是 canon IS ER 舶来技术，STD tier 2805
 - **Improve ER Small/Medium/Large** 是 **OS 本土 Improve 同期首创**，无对应 STD tier
 - 原 STD ER Small/Medium 删除
 
-**Improve ER 签名**：**长射高伤低热** —— dmg 保持（给 EXR 留 +dmg 空间）、-1~2 heat、推 Ext range
+**Improve ER Large 中间档（四续再修订，覆盖三续 10/10）**：**9 / 12 / 8-16-24-32 / 4t / 2c**
+- 签名从"长射高伤低热"改为 **"推射程 + 轻量化 + crit-light"**（放弃 heat 优势，对齐 Clan ceiling）
+- lore 理由：Clan 290 年发展保持 heat 12 不动，意味着 "降 heat 的最优解不在武器层，是 DHS 系统级改进"。Improve ER Large 若 heat 10 则越 Clan 物理边界 lore（详 PLAN §16.3 OS vs Clan Ceiling 关系原则）
+- Improve ER Small/Medium 维持三续数值（heat 1 / heat 4）但待未来 session 校订到 Clan ceiling（详 PLAN §16.5 搁置项）
+
 **Improve ER Large crit**：4t/1c → **4t/2c**（crit-light 签名保留但去"奇瘦"）
 
 | 武器 | dmg | heat | 射程 | toHit | t/c | tier |
 |---|---|---|---|---|---|---|
 | OSERLaserLarge | 9 | 11 | 7/14/19 | 0 | 5t / 3c | Standard (canon IS ER 舶来) |
-| OSImproveERLaserSmall | 5 | **1** | **2/4/6** | 0 | 0.5t / 1c | Improve (OS 本土首现) |
-| OSImproveERLaserMedium | 6 | **4** | **5/11/17** | 0 | 1t / 1c | Improve (OS 本土首现) |
-| OSImproveERLaserLarge | 10 | **10** | **8/16/24** | 0 | **4t / 2c** | Improve (OS 本土首现) |
+| OSImproveERLaserSmall | 5 | **1** | **2/4/6** | 0 | 0.5t / 1c | Improve (OS 本土首现)（heat 1 待 §16.5 校订） |
+| OSImproveERLaserMedium | 6 | **4** | **5/11/17** | 0 | 1t / 1c | Improve (OS 本土首现)（heat 4 待 §16.5 校订） |
+| **OSImproveERLaserLarge** | **9** | **12** | **8/16/24** | 0 | **4t / 2c** | **Improve (四续修订：对齐 Clan ceiling)** |
 
 Ext range（Improve ER 系）：S 10 / M 23 / L 32（完整 S/M/L/E 见 `OS_WEAPONS_VALUES_AND_MECHANICS.md` §ER Laser 系）
 

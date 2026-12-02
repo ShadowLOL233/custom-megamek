@@ -27,6 +27,7 @@ Quick index — jump to a section instead of scanning the whole file.
 - **Section 13 — MML Validation UI enhancement** [design 2026-11-17, not coded]: extend the current single "unit invalid" label into **per-Critical-Slot red highlighting + tooltip** for illegal components. Phase A is a **P0 prerequisite for §12 playtesting** (all linking-dependent OS components would otherwise fail silently). Phase B adds MechWarrior-style weapon subcolor (Energy/Ballistic/Missile/Physical); Phase C (right-click repair) deferred.
 - **Section 14 — Laser Family Rework** [design 2026-11-17, not coded]: 6-block overhaul of OS lasers. (a) Heavy/Heavy Pulse 两族分化,Heavy Pulse 加 UAC-style 双发;(b) ER Pulse / EXR Pulse 严格对标 Clan Pulse / Clan ER Pulse 射程;(c) **Enhanced ER 系列 rename 为 EXR + 定位重设** (高伤+高射+低热+大吨位大 crit+Gauss-式殉爆; 2026-11-17 修订: 原 "新加 EXR 家族" 方案废弃);(d) VSP 单件 Enhanced + 新模组 VSPFMC(BCS+CCS gated);(e) Scattered 激光 ⇒ 弃置转 Plasma 预研(见 `OS_SHELVED_IDEAS.md`);(f) BV 乘数 Heavy Pulse 双发 ×1.30 对齐 UAC。**完整草案见 `OS_LASER_REWORK_DRAFT.md`**,落实后快照见 `OS_WEAPONS_POST_REWORK_SNAPSHOT.md`。
 - **Section 15 — Introductory 武器 Obsolete 批次** [design 2026-11-17, not coded]: 内战前(2786 前)量产的 IS 武器全部归 SL=INTRO + extinct=2885。现有 10 件 + 新建 12 件(Flamer / Pulse 3 / LRM 4 / SRM 3 / Narc / Artemis IV) = **22 件 Intro 清单**。Plasma Cannon 移出 Intro 升 Improve。Intro→Improve 15 年 gap(2885-2900)保留作叙事性紧张期。
+- **Section 16 — OS Heat Management & Modular Subsystem 设计原则** [design 2026-11-17 (四续), lore-only 归档, no code]: 建立 OS fork 的**散热体系 + modular 件生态 + 跟 Clan 的 technology ceiling 关系** 三大原则。核心内容:(a) §16.1 **Modular Ecosystem Design Principles** — OS modular 件必须服务 DHS 不替代的功能,micro-DHS (武器专用散热模组) 因被 standard DHS strictly dominate 而被工程学 NPV 判定为 "不该做";(b) §16.2 **THS/QHS 定位 + OS Chassis Universal Coolant Adapter** — THS/QHS 保持可外挂 + engine integrated 双重身份,用 "OS chassis 一贯模块化 ethos" 作为 lore 叙事兜住 canon "单一 HS 类型" convention 的突破;(c) §16.3 **OS vs Clan Technology Ceiling 关系** — 分 tier 突破原则,Standard/Improve 守 Clan ceiling,Enhanced/Experimental 可 selective 突破(走 canon Experimental tier + lore gate pattern);(d) §16.4 **开发工作流原则** — Rule-first vs Lore-first 分件处理,现有件按 canon positioning 选对应 pattern;(e) §16.5 **搁置项记录** — Dual Coolant Bus / ER 家族 modular 深入讨论 / Improve ER Small-Medium heat 校订。**配套修订**: Improve ER Large 中间档数值 10/10 → **9/12/8-16-24-32/4t/2c/~195 BV**(对齐 Clan heat 12 ceiling,签名 "推射程+轻量化+crit-light")。
 
 Shelved ideas are parked in **[OS_SHELVED_IDEAS.md](OS_SHELVED_IDEAS.md)**. Splitting this plan into
 per-topic files (weapons / units / equipment) is **deferred** until it grows further.
@@ -1559,3 +1560,173 @@ Laser); §14 touches Heavy Pulse + ER Pulse + EXR + VSP, a different weapon subs
 | **P3** | 新建 13 件 Intro 武器 (Flamer / Pulse 3 / LRM 4 / SRM 3 / Narc / Artemis IV),全部走 canon IS 数据 + OS 包装 (TechBase.OUTER_SPHERE, Faction.LEGION) | Medium |
 | **P4** | MekFileParser lookup 名对齐,存档兼容 `addLookupName` | Low |
 | **P5** | MML / MekHQ 过滤器显示 "Obsolete" 标签 (如果 UI 支持 extinct 状态显示) | Low (可能已自动工作) |
+
+---
+
+## 16. OS Heat Management & Modular Subsystem 设计原则 (added 2026-11-17 四续,lore-only 归档,no code)
+
+**定位**: 建立 OS fork 的**散热体系 + modular 件生态 + 跟 Clan 的 technology ceiling 关系** 三大长期设计原则,作为未来所有 heat / modular / tier 相关装备决策的参考基线。
+
+**本章无代码落地动作**,纯 lore + 设计原则归档。后续 session 做具体装备设计时**必须回看本章**做一致性校验。
+
+### 16.1 Modular Ecosystem Design Principles
+
+**核心原则**: **OS 的 modular 件必须服务 DHS 不替代的功能**。
+
+#### 推导: Micro-DHS 工程学分析 (§Q1 讨论 2026-11-17 四续)
+
+假设有人提议设计 "ER Large 激光专用散热模组"(减 2 heat, 1.5t / 2c / 武器槽绑定)。做 NPV 对比:
+
+| 维度 | 假设 ER Large 散热模组 | 1 件 standard IS DHS | DHS 优势 |
+|---|---|---|---|
+| **吨位** | 1.5t | 1t | -0.5t |
+| **crit** | 2c (武器槽绑定) | 3c (全机任意) | +1c 但位置灵活 |
+| **功能** | 只减 ER Large 2 heat | **全机 +2 heat capacity** | **功能 >> 20 倍** (全机通用) |
+| **BV** | ~40 (单武器绑定) | ~25 (分摊所有武器) | -15 BV |
+| **可扩展性** | 只能跟 ER Large 搭 | **任何武器都可以吸这 2 heat** | ∞ |
+| **装 N 件** | N × (1.5t + 2c) 吃 N × 3.5 效率 | N × (1t + 3c) + 规模经济(中枢共享 pump) | 边际成本递减 |
+
+**结论**: 任何 "武器专用散热模组" 都是 micro-DHS, **被 standard DHS strictly dominate** (吨位 +50%, 功能 subset, 位置受限)。Canon 没做这种件**不是工程文化偏见**, 是**系统工程学 NPV 为负**的必然结论。
+
+#### "heat 12 物理边界" 的 reinterpretation
+
+Clan 用 290 年把 SLDF ER Large (8/12) 推到 Clan ER Large (10/12), **heat 一点没降**。这**不是 Clan 做不到**, 是**系统工程优化点不在武器层**:
+
+- 投 R&D 在 **Clan DHS 系统** (1t/2c vs IS 1t/3c)**服务所有武器**
+- 投 R&D 在 **武器层散热** **只服务单件**
+- 后者在**边际 ROI** 层面永远输给前者
+
+**→ heat 12 不是 "laser medium 物理极限", 是 "降 heat 的工程最优解不在武器层"的共识**。
+
+#### OS Modular 件的准入原则
+
+一个 OS modular 件要立得住, 必须满足**至少一条**:
+
+1. **服务 DHS 不管的功能**:
+   - **打击增强** (RM / LEM): 改变伤害分配 (resonance / 装甲绕过), DHS 不管
+   - **感知协调** (BCS / CCS / VSPFMC): 改变命中/射程/网络协同, DHS 不管
+   - **容量保持** (LEC): 充能释放机制, DHS 不管
+2. **是 DHS 路线的 OS 变体**:
+   - **Improve SHS 0.75t / Compact DHS 等**: DHS 家族的延伸 (OS-flavored), 不是 micro-DHS
+
+**不满足以上原则的 modular 件不该做**:
+- ❌ "武器专用散热模组" (任何形式, 被 DHS strictly dominate)
+- ❌ "特定武器伤害加成的通用增强件" (canon 已有 Artemis / PPC Capacitor 占这个 niche, 不留 OS 空间)
+
+#### 现有 OS modular 件的 lore validity 校验
+
+| 件 | 类型 | 符合原则? | 原则条目 |
+|---|---|---|---|
+| RM (Laser Resonance Module) | 打击增强 | ✅ | 1a |
+| LEM (Laser EM Modulator) | 打击增强 (装甲绕过) | ✅ | 1a |
+| LEC (Laser Energy Capacitor) | 容量保持 | ✅ | 1c |
+| BCS (Battle Computer System) | 感知协调 | ✅ | 1b |
+| CCS (Combat Computer System) | 感知协调 | ✅ | 1b |
+| VSPFMC (`OSCCSVSPController`) | 感知协调 + 模式切换 | ✅ | 1b |
+| Improve SHS 0.75t/1c | DHS 路线 OS 变体 | ✅ | 2 |
+| THS / QHS | DHS 路线 OS 变体 (高密度) | ✅ | 2 |
+
+**全数通过**。OS 现有 modular 件生态的 lore 自洽。
+
+### 16.2 THS / QHS 定位 + OS Chassis Universal Coolant Adapter
+
+**决议 (2026-11-17 四续)**: THS / QHS 保持**可外挂 + engine integrated 双重身份**,engine tier gating (当前 MM 代码 `Engine.prohibitsOSTripleHeatSinks` / `prohibitsOSQuadHeatSinks` 逻辑) 继续生效作为"engine 工艺门槛"。
+
+#### Canon "单一 HS 类型" convention 的突破
+
+Canon 的 heatsink 规则要求一个 Mek 所有 heatsink 类型一致(coolant loop uniformity 工程约束)。**OS fork 选择突破这条 convention**, 允许一个 OS Mek 同时装 **不同类型** 的 heatsink。
+
+#### Lore justification — OS Chassis Universal Coolant Adapter
+
+> **OS Mek 的 chassis 从一开始设计为 `universal coolant adapter` ——不是独立模块件,而是 chassis 本身的工程属性**。OS Improve tier (2900+) 的 chassis 工厂把 "standardized coolant interface" 作为生产默认,让 SHS / DHS / Improved DHS / THS / QHS / Compact DHS 等所有 heatsink 类型使用**共通 coolant 接口**(类比 USB 物理电接口 ——工作电压/流体不同,但接口标准化)。
+>
+> Clan 不这么做是因为 **clean-sheet ethos** ——Clan 宁愿设计新 heatsink (Clan DHS 极致化) 也不做 chassis 层 interface standardization。IS 大 house 不做是因为 **Succession Wars 工业带断链** ——复原 SL 遗产都忙不过来,没有 bandwidth 做 chassis 层级 standardization。
+>
+> OS 作为外环 patchwork 工程社区,**从未经历工业断链**,技术路线从一开始就把 chassis-level modularity 作为核心设计,是**跟 Clan "clean-sheet" / IS "incremental" 都不同的第三条路径**。
+
+#### MM 代码 compatibility 验证 (2026-11-17 四续)
+
+**MM 代码当前不强制 "单一 HS 类型"**:
+- `Mek.getHeatCapacity()` (line 2466+): 独立遍历每个 HS 的 flag 求和, 不检查类型一致
+- `Mek.getHeatSinkTypeName()` (line 2433+): 只返回**第一个找到**的 HS 类型 (仅影响 TRO display label, 不 enforce)
+- `TestMek.correctHeatSinks()` (line 488+): 只检查总数 vs engine integral 容量, 不检查类型一致
+
+**→ OS Universal Coolant Adapter 决议可纯 lore 归档, 零代码改动**。
+
+**TODO (non-blocking)**: 未来给 MML/TRO 加 "Mixed Heat Sinks" label 支持 (混装时 display 更精确), 独立 UI nuance, 不阻塞当前归档。
+
+#### Engine tier gating 继续生效
+
+虽然 OS Chassis Universal Coolant Adapter 允许**跨 HS 类型混装**, 但 THS / QHS 的 **engine 内装配** 仍受 `Engine.prohibits*HeatSinks` 逻辑约束:
+- Standard-tier OS engines (Light/XL/Compact/XXL): 禁 THS/QHS
+- Improve-tier OS engines (Fusion/Light/XL/Compact/XXL/ICE/Hybrid): 禁 QHS
+- Enhanced-tier + Superheavy variants: 全开
+
+**Lore justification**: Engine tier gating 反映**engine 本体冷却回路的工艺精度**, 不是 chassis-level adapter 能解决的。chassis adapter 解决**流体接口** 兼容, engine 的**高压 reactor coolant** 兼容是独立问题。
+
+### 16.3 OS vs Clan Technology Ceiling 关系
+
+**核心原则**: **分 tier 突破**。
+
+| Tier | 关系 | 原则 |
+|---|---|---|
+| **Standard** (2805 base) | 守 Clan ceiling | 不越 Clan canon 同级件 |
+| **Improve** (2900+) | **守 Clan ceiling** | 不越 Clan canon 同级件 |
+| **Enhanced** (3000+) | **可 selective 突破** | 走 canon Experimental tier + lore gate 的 pattern |
+| **Experimental** (3045+) | **可明显超 Clan** | 带 Experimental tier lore caveat (不稳定/罕见/工程边界件) |
+
+#### 现有 OS 件的 tier positioning 校验
+
+| 件 | Tier | 跟 Clan 关系 | 是否符合原则? |
+|---|---|---|---|
+| OS STD ER Large | Standard | 9/11 vs Clan 10/12 (-1 dmg -1 heat) | ✅ 守 ceiling (dmg -1 付代价) |
+| Improve ER Large (四续修订后) | Improve | **9/12** vs Clan 10/12 (-1 dmg) | ✅ **守 ceiling** |
+| EXR Large Laser | Enhanced | 12/10 vs Clan 10/12 (**+2 dmg -2 heat**) | ✅ Enhanced 可 selective 突破, 加殉爆 lore gate |
+| HPER Laser (ER base) | Experimental | 28/32 远超 Clan ER Large | ✅ Experimental 可明显超, 必需 HSM + C-2500 lore gate |
+| THS / QHS | Advanced / Experimental | 3-4 heat/t 超 Clan DHS 2 heat/t | ✅ Advanced+/Exp 可突破, 加 engine tier gating + Universal Coolant Adapter lore |
+
+**全数通过**。
+
+#### "Clan 平行 + Clan 补位" 的 narrative 定位
+
+**OS 不是"全面超 Clan 阵营"**, 而是:
+- 在 **Clan 忽略的方向** 做突破(modular + 跨 asset + 外环后勤友好)
+- 在 **Clan 已经做到的维度** (dmg, range, heat) 跟 Clan **对标或低一级**
+- **不破坏 BT narrative tension** (Clan 仍是"最先进"旗舰阵营, OS 是"独特路径"阵营)
+
+**→ 你要在 OS 设计里加新件时, 问自己: "这件在 canon lore 里 Clan 没做, 是因为 (a) Clan 做不到, 还是 (b) Clan 没动机做? 如果是 (a), OS 做它可能越 Clan ceiling; 如果是 (b), OS 做它是 "补 Clan 没覆盖的 niche", 合理。"**
+
+### 16.4 开发工作流原则 — Rule-first vs Lore-first 分件处理
+
+**观察**: Canon BT 的 publishing timeline 里 rule-first 和 lore-first 两种 pattern 都有。FASA 时代 (Clan Invasion) 是 lore-first, CGL 早期 (PPC Capacitor) 是 rule-first + lore patch。
+
+**OS fork 的应用**: 不同件按它的 **canon positioning** 选对应 pattern。
+
+| 件类型 | 推荐 workflow | 原因 |
+|---|---|---|
+| **主流兼容件** (跟 canon 件直接 PK) | **Lore-first** 深度 reasoning | lore 一致性影响 fork 可信度 |
+| **OS 独家 niche 件** (canon 无对标) | **Rule-first** + lore patch 可接受 | 无直接对标, lore 兜住即可 |
+| **Experimental tier 件** | Rule-first + "unstable/罕见" lore caveat | 跟 canon Experimental TRO 做法一致 |
+
+#### 具体例子
+
+| 件 | 类型 | 应用的 workflow |
+|---|---|---|
+| Improve ER Large | 主流兼容件 (跟 Clan ER Large 对标) | ✅ Lore-first — 本次 11-17 讨论做了 §Q 报告 + 中间档决议 |
+| THS / QHS | 主流兼容 (跟 Clan DHS / Compact DHS 生态竞争) | ✅ Lore-first — 本次 11-17 四续讨论用 Universal Coolant Adapter 兜住 |
+| HPER Laser 3 变体 | Experimental | ✅ Rule-first + "必需 HSM + C-2500" lore caveat |
+| VSPFMC | OS 独家 niche | ✅ Rule-first + BCS/CCS gating lore patch |
+| Improve SHS 0.75t | OS 独家 (canon 跨 asset gap 补位) | ✅ 可 Rule-first (已在 memory 讨论过 lore) |
+
+### 16.5 搁置项记录
+
+**本章归档时明确搁置的设计议题**(未来 session 复开):
+
+| 议题 | 搁置理由 | 复开触发 |
+|---|---|---|
+| **Dual Coolant Bus** (chassis-level modular 件允许跨类型 HS 混装) | OS Chassis Universal Coolant Adapter 的 lore 叙事已经兜住跨类型混装, 不需要再加独立 modular 件 (避免 modular 件膨胀) | 发现 Universal Coolant Adapter 的 lore 兜不住特定场景 |
+| **ER 家族 modular 组件深入讨论** (如 ER 散热模组等) | §16.1 原则已经判定 micro-DHS (ER 散热模组) 被 standard DHS strictly dominate, 不该做 | 如果找到不被 DHS dominate 的 ER 相关 modular niche |
+| **Improve ER Small / Medium heat 校订** (当前 heat 1 / heat 4 跟 Clan ER Small/Medium 的 heat 2 / heat 5 比有 -1 heat 优势, 跟 §16.3 "Improve tier 守 Clan ceiling" 原则 inconsistent) | 本次四续 session 只对 Improve ER Large 做了 ceiling 校订, Small/Medium 留作独立决议 | 未来专门做 Improve ER Small/Medium 的 lore consistency pass |
+| **Clan ER Small 跟 Clan ER Medium 的 heat 边界重新检查** | 需要验证 Clan ER Small (heat 2) 和 Clan ER Medium (heat 5) 是否也是 Clan 的 "物理边界" (类比 Large 的 heat 12), 或者是 "Clan 工艺偶然" | 做 Improve ER Small/Medium heat 校订时 |
+
+---
