@@ -52,15 +52,21 @@
 | OSMediumPulseLaser | 6 | 4 | 2/4/6 | -2 | 2t / 1c | 48 | 2609 / **2885** |
 | OSLargePulseLaser | 9 | 10 | 3/7/10 | -2 | 7t / 2c | 119 | 2609 / **2885** |
 
-### 1.3 Improve Laser (Small / Medium / Large)
+### 1.3 Improve Laser — 2026-12-24 用户批准目标，代码待实施
 
-| 武器 | dmg | heat | 射程 | toHit | t/c | tier |
+| 武器 | dmg | heat | S/M/L/E | toHit | t/c | tier |
 |---|---|---|---|---|---|---|
-| OSImproveLaserSmall | 4 | 1 | 2/4/5 | 0 | 0.5t / 1c | Improve |
-| OSImproveLaserMedium | 6 | 3 | 4/8/12 | 0 | 1t / 1c | Improve |
-| OSImproveLaserLarge | 9 | 7 | 5/11/17 | 0 | 5t / 2c | Improve |
+| OSImproveLaserSmall | 4 | 1 | 1/2/3/4 | 0 | 0.5t / 1c | Improve |
+| OSImproveLaserMedium | 6 | 3 | 3/6/9/12 | 0 | 1t / 1c | Improve |
+| OSImproveLaserLarge | 9 | 7 | 5/10/15/20 | 0 | 4t / 1c | Improve |
+
+普通型以低热持续输出为主；Large 与 ER 同重，普通型少占 1 Crit。
+覆盖旧快照的普通 S/M 射程和 Large 5t/2c。BV/成本未定，尚未实测。
+完整决议见 [本轮归档](OS_ENERGY_BALANCE_REVIEW_2026-12-24.md)。
 
 ### 1.4 Improve Pulse Laser (Small / Medium / Large)
+
+> 旧目标草案，未在 2026-12-24 六件非脉冲决议中批准；中型 ER/EXR 已另行批准；本普通 Pulse 家族仍待优先复核，见[讨论起点](OS_ENERGY_BALANCE_REVIEW_2026-12-24.md)。
 
 | 武器 | dmg | heat | 射程 | toHit | t/c |
 |---|---|---|---|---|---|
@@ -68,40 +74,35 @@
 | OSImprovePulseLaserMedium | 7 | 4 | 2/5/8 | -2 | 2t / 1c |
 | OSImprovePulseLaserLarge | 10 | 10 | 3/8/12 | -2 | 7t / 2c |
 
-### 1.5 ER Laser 系列（2026-11-17 决议链 1b/2a/3b/四续修订）
+### 1.5 ER Laser — 2026-12-24 用户批准 Improve ER 目标，代码待实施
 
-**身份标签**（决议 1b）：
-- **ER Large** 是 canon IS ER 舶来技术，STD tier 2805
-- **Improve ER Small/Medium/Large** 是 **OS 本土 Improve 同期首创**，无对应 STD tier
-- 原 STD ER Small/Medium 删除
+沿用此前谱系决议：STD ER Small/Medium 从目标谱系删除（现有代码仍保留），Improve ER S/M/L 为 OS 本土 Improve 同期产品。
+STD ER Large 不在本轮调整范围，下表保留先前 9/11 草案，不意味着本轮重新批准其数值或来源描述。
 
-**Improve ER Large 中间档（四续再修订，覆盖三续 10/10）**：**9 / 12 / 8-16-24-32 / 4t / 2c**
-- 签名从"长射高伤低热"改为 **"推射程 + 轻量化 + crit-light"**（放弃 heat 优势，对齐 Clan ceiling）
-- lore 理由：Clan 290 年发展保持 heat 12 不动，意味着 "降 heat 的最优解不在武器层，是 DHS 系统级改进"。Improve ER Large 若 heat 10 则越 Clan 物理边界 lore（详 PLAN §16.3 OS vs Clan Ceiling 关系原则）
-- Improve ER Small/Medium 维持三续数值（heat 1 / heat 4）但待未来 session 校订到 Clan ceiling（详 PLAN §16.5 搁置项）
-
-**Improve ER Large crit**：4t/1c → **4t/2c**（crit-light 签名保留但去"奇瘦"）
-
-| 武器 | dmg | heat | 射程 | toHit | t/c | tier |
+| 武器 | dmg | heat | S/M/L/E | toHit | t/c | 状态 |
 |---|---|---|---|---|---|---|
-| OSERLaserLarge | 9 | 11 | 7/14/19 | 0 | 5t / 3c | Standard (canon IS ER 舶来) |
-| OSImproveERLaserSmall | 5 | **1** | **2/4/6** | 0 | 0.5t / 1c | Improve (OS 本土首现)（heat 1 待 §16.5 校订） |
-| OSImproveERLaserMedium | 6 | **4** | **5/11/17** | 0 | 1t / 1c | Improve (OS 本土首现)（heat 4 待 §16.5 校订） |
-| **OSImproveERLaserLarge** | **9** | **12** | **8/16/24** | 0 | **4t / 2c** | **Improve (四续修订：对齐 Clan ceiling)** |
+| OSERLaserLarge | 9 | 11 | 7/14/19/28 | 0 | 5t / 3c | 既有 STD 草案，本轮未审 |
+| OSImproveERLaserSmall | 5 | 2 | 2/4/6/10 | 0 | 0.5t / 1c | 本轮批准 |
+| OSImproveERLaserMedium | 6 | 5 | 5/11/17/23 | 0 | 1t / 1c | 本轮批准 |
+| OSImproveERLaserLarge | 9 | 12 | 8/16/24/32 | 0 | 4t / 2c | 本轮批准 |
 
-Ext range（Improve ER 系）：S 10 / M 23 / L 32（完整 S/M/L/E 见 `OS_WEAPONS_VALUES_AND_MECHANICS.md` §ER Laser 系）
+ER 以热量与部分槽位换射程，Large 不再比普通 Improve 更轻。
+本表覆盖三续的 Small/Medium heat 1/4，以及更早 Large 10/10、4t/1c；BV 待定。
+Clan ER Large 源码射程为 8/15/25/37，OS 的局部优势是中距 16，而非极远射程。
+氏族数值是设计参照，不是已证明的物理极限。EXR 非脉冲三件归 §1.7，不在此重复列出。
 
-**跟 Enhanced ER rebrand 为 EXR 的关系**（§1.7）：原 §1.5 列的 `OSEnhancedER*Laser` 三件在 11-17（再续）rebrand 为 `OSEXR*Laser` + 定位重设（高伤殉爆），完整条目见 §1.7。**本节不再列 EXR 行以避免 duplicate**。
+### 1.6 ER / Improve ER Pulse — 中型 2026-12-24 已批准；S/L 待复核
 
-### 1.6 ER Pulse Laser (改) — 对标 Clan Pulse
-
-| 武器 | dmg | heat | 射程 | toHit | t/c | 对标 |
+| 武器 | dmg | heat | S/M/L/E | toHit | t/c | 状态 |
 |---|---|---|---|---|---|---|
-| **OSERPulseLaserSmall** | 3 | 2 | **2/4/6** | -2 | 1t / 1c | Clan Small Pulse |
-| **OSERPulseLaserMedium** | 7 | 4 | **4/8/12** | -2 | 2t / 1c | Clan Medium Pulse |
-| **OSERPulseLaserLarge** | 10 | 10 | **6/14/20** | -2 | 6t / 2c | **Clan Large Pulse** |
+| OSERPulseLaserMedium | 6 | 4 | 4/8/12/16 | -2 | 1.5t / 1c | 已批准，待实现 |
+| OSImproveERPulseLaserMedium | 7 | 5 | 4/8/12/16 | -2 | 1.5t / 1c | 已批准，待实现 |
 
-(Improve ER Pulse / Enhanced ER Pulse 按比例 scaling, 详见 WEAPONS doc)
+基础 ER 以少 1 伤换比 Clan Medium Pulse 轻 0.5t；Improve 补到 7 伤，以额外热量支付轻量化收益。
+不再直接复制氏族数值；不延用旧 Medium 7/4、2t 或当前 Improve Medium 8/8、2t/2c。
+**Small/Large 本轮没有定案**；此前 ER S 3/2、2/4/6、1t/1c 和 L 10/10、6/14/20、6t/2c、
+均 -2 的表仅为旧草案，不得作为本次批准值。相关 Improve S/L 同样待独立讨论。
+EXR Medium 见 §1.8；完整决议与代码差异见 [本轮归档 §7](OS_ENERGY_BALANCE_REVIEW_2026-12-24.md)。
 
 ### 1.7 EXR Laser (Enhanced ER rebrand + 定位重设, 2026-11-17 修订)
 
@@ -130,21 +131,21 @@ Ext range（Improve ER 系）：S 10 / M 23 / L 32（完整 S/M/L/E 见 `OS_WEAP
 
 **对标 OS ER PPC**: EXR Large 综合碾压 ER PPC, 但 +1t / BV +91 / 殉爆 / 无 PPC Capacitor 增强 / 晚 200 年才问世 — 两者不同 tier 不直接竞争, 保持存在空间。
 
-### 1.8 EXR Pulse Laser (Enhanced ER Pulse rebrand, rename only, 数值 pending)
+### 1.8 EXR Pulse — 中型 2026-12-24 已批准；S/L 待复核
 
-> **2026-11-17 修订**: Enhanced ER Pulse 系列重命名为 EXR Pulse Laser 系列。
->
-> **本轮仅 rename, 数值和定位调整 pending** (是否保留 -3 命中加成 / 是否加殉爆 / 是否走 "高伤+高射+低热+大代价" 路线待后续讨论)。
->
-> **命名风格**: `EXR + size + Pulse Laser` (对应 `OSEXRLargePulseLaser` / `OSEXRMediumPulseLaser` / `OSEXRSmallPulseLaser`)
+EXR 承接原 Enhanced ER Pulse 家族的更名与重定位，不与旧家族并存。
 
-| 武器 (当前) | dmg | heat | 射程 | toHit | t/c | BV |
+| 武器 | dmg | heat | S/M/L/E | toHit | t/c | BV |
 |---|---|---|---|---|---|---|
-| EXR Small Pulse Laser (`OSEXRSmallPulseLaser`, 原 `OSEnhancedERPulseLaserSmall`) | 5 | 4 | 3/5/7/10 | **-3** | 1/1 | 90 |
-| EXR Medium Pulse Laser (`OSEXRMediumPulseLaser`, 原 `OSEnhancedERPulseLaserMedium`) | 10 | 12 | 4/8/12/16 | **-3** | 2/2 | 240 |
-| EXR Large Pulse Laser (`OSEXRLargePulseLaser`, 原 `OSEnhancedERPulseLaserLarge`) | 14 | 18 | 6/14/22/30 | **-3** | 6/4 | 350 |
+| EXR Medium Pulse（拟 OSEXRMediumPulseLaser） | 7 | 7 | 5/10/15/21 | -1 | 2t / 1c | 待重算 |
 
-数值与原 Enhanced ER Pulse 系列持平 (G·STD, 3000/3025/3050 intro, −3 toHit 加成保留)。
+以 Clan ER Medium Pulse 为同级参照：多 1 热，M/L 各延长 1 格，武器占位少 1c。
+这不代表整机一定净省槽位，额外散热仍要计算。相对 Improve ER，它更远，但更重、更热且精度较低。
+覆盖旧 Medium 10/12、4/8/12/16、2t/2c、-3；也覆盖此前未定案的 9 伤候选。
+不自动沿用旧 BV 240，不额外批准新的殉爆机制。
+
+**Small/Large 尚未定案**。仅为历史记录，当前 Enhanced ER Pulse 源码是 Small 5/4、3/5/7/10、
+1t/1c、-3；Large 14/18、6/14/22/30、6t/4c、-3，不能将其视为已批准 EXR 目标。
 
 ### 1.9 Heavy Laser 系列 (保持 canon dmg 换 range 曲线)
 

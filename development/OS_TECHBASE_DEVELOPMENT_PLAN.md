@@ -1417,68 +1417,93 @@ Listed in dependency order (don't code touchpoint N before N-1 is in place):
 
 ---
 
-## 13. MML Validation UI enhancement (added 2026-11-17, design only, no code)
+## 13. MML Validation UI enhancement (Phase A+B implementation: 2026-12-23)
 
-**Driver**: §12 HPER Laser + 集束 lasers introduce five linking-dependent modular components (HSM /
-C-2500 / RM / LEM / LEC). Current MML validation fires a single "unit invalid" label at the StatusBar
-(`StatusBar.java:232`: `invalid.setVisible(!testEntity.correctEntity(sb))`) with no per-component
-granularity — players can't tell *which* slot is broken. Without per-cell feedback, the §12
-construction-time gates (Q1 in §12.6) will produce silent failures. Fixing this UX is a **P0
-prerequisite** for §12 playtesting; it also doubles as a vanilla QoL improvement (unlinked Artemis,
-ammo-without-launcher, missing C3 slaves all become visible).
+**Status**: Phase A+B source implemented together per user confirmation. Independent JDK 21 compilation
+and 10 focused JUnit tests pass. The missing mm-data junction was restored later on 2026-12-23; formal Gradle compilation/classes
+and startup data staging now pass for MM/MML/MHQ. In-app acceptance is still pending; see the
+2026-12-23 continuation in the development log. The latest palette revision passes all 11 MML UI tests
+through Gradle, excluding checkstyleMain due to existing ForbiddenWords violations in two unchanged files.
+Not yet a playtest sign-off for §12.
 
-### 13.1 Current state
+### 13.1 Shared equipment styling (Phase B, expanded scope)
 
-- **Single-label validation**: `StatusBar.java:232` toggles one "invalid" label visibility; the
-  `correctEntity(sb)` error buffer is discarded after the boolean check
-- **Color infrastructure present**: `CritCellUtil.formatCell` (`:105-126`) already applies per-type
-  background colors via `CConfig.GUI_COLOR_*` keys. 5 existing categories (empty / weapon / ammo /
-  non-hittable / equipment), all user-configurable via `CConfig`
-- **Error source**: `TestEntity.correctEntity(StringBuffer)` writes line-by-line errors; many of them
-  already name specific equipment ("Artemis IV FCS must be in the same location as the weapon.")
+Equipment database, mounted/unallocated lists and critical slots use the same flag/type-based category:
 
-### 13.2 Phase A — Invalid 红框 (P0 prerequisite for §12 playtesting)
-
-| Scope | File | Change |
+| 类别 | 配色 | 色值 |
 |---|---|---|
-| New color key | `CConfig.java` | Add `GUI_COLOR_INVALID` (default red `#E53935`) |
-| Error parse | `StatusBar.java` or new helper | Parse `testEntity.correctEntity(sb)` output into `Map<Mounted, String>` (component → error message); needs stable error-line format or per-component API extension in `TestEntity` |
-| Per-cell color | `CritCellUtil.formatCell` signature | Add `Set<Mounted> invalidMounts` + `Map<Mounted, String> errors` params; if `invalidMounts.contains(mounted)` → override background with `GUI_COLOR_INVALID`, add error to tooltip |
-| Refresh wiring | MekLab tabs (`BMBuildTab` etc.) | Trigger re-paint of Critical Slots lists on `refresh()` |
+| 能量武器、独立 TAG 及能量增强组件（PPC 电容器、Laser Insulator、RISC Pulse Module） | 稍深蓝色 | `#398BC4` |
+| AMS、Laser AMS 及 AMS 弹药 | 深红色 | `#A32D3D` |
+| 弹道武器 | 紫色 | `#9B6DCC` |
+| 导弹武器及火控（Artemis、Apollo、Diana、Orion） | 绿色 | `#70B85B` |
+| 炮击武器（含 Arrow IV、炮击炮） | 橙色 | `#E89B3F` |
+| 近战武器 | 黄色 | `#E4C84F` |
+| 感官增强电子设备（探针、传感器、成像仪、雷达） | 亮蓝色 | `#75CFFF` |
+| 特殊组件（DDS／EARS 等）及其他电子设备 | 紫色 | `#9B6DCC` |
+| Targeting Computer、C3、OS B-2500／C-2500 全系列 | 橙红色 | `#E86B4A` |
+| ECM（不含 B-2500／C3 套件） | 橙色 | `#E89B3F` |
+| Engine 系统槽位 | 黄色 | `#E4C84F` |
+| Sensors 系统槽位 | 黄红色 | `#ECA052` |
+| Life Support 系统槽位 | 淡灰色 | `#C5CBD3` |
+| Cockpit 系统槽位 | 亮黄色 | `#F4E45C` |
+| 散热器／冷却组件 | 灰色 | `#929AA6` |
+| 机动增强、Gyro、手臂／手部／髋部／腿部／脚部执行器、非内置 CASE | 偏绿青蓝 | `#43B8AD` |
+| Jump Jet | 深绿色 | `#287D46` |
+| 模块装甲 | 亮紫色 | `#D17AFF` |
+| 装甲 floating critical | 红色 | `#D65252` |
+| 内构 floating critical | 紫深蓝色 | `#6257B8` |
+| 弹药 | 随对应武器类别 | 复用能量／弹道／导弹／炮击色 |
+| 无法归入武器类别的其他弹药 | 沙色 | `#C2AD77` |
+| 其他装备 | 灰色 | `#929AA6` |
 
-**Open sub-question**: `TestEntity.correctEntity` outputs plain strings, not `Mounted` references. Two
-paths: (a) regex-parse the error messages to identify components (fragile), (b) add a parallel API
-`correctEntityDetailed(List<ValidationFinding>)` where `ValidationFinding = (Mounted target, String
-severity, String message)` — more work but idiomatic. Recommend (b).
+Final palette revised 2026-12-23 per user feedback; artillery orange supersedes the initial yellow request.
+Structure criticals now use deep violet-blue (#6257B8) to distinguish them from ballistic weapons (#9B6DCC).
+Mek system slots use system IDs rather than EquipmentType; unspecified systems retain their existing colors.
+Integral Clan/OS CASE remains neutral. Ammunition follows its registered weapon family (including cruise missile
+artillery and energy-weapon ammunition), with declared ammo categories as fallback for ambiguous/unmatched families.
+Coolant pods use cooling gray. Targeting computers, C3 and the entire B-2500/C-2500 families take precedence
+over weapon-specific enhancement and ECM colors (including B-2500 ECM modules and Nova CEWS).
+Other ECM suites take precedence over their probe functions. System Sensors use amber, while additional
+probes/improved sensors retain light blue. Weapon enhancements reuse their compatible weapon category even
+in the equipment database or while unallocated; no valid attachment is required for their category color.
 
-### 13.3 Phase B — MechWarrior-style weapon subcolor
+Use a category stripe and subtle theme-relative background tint, not colored text. Preserve selection
+foreground/background. Category accents and invalid outline are configurable in Settings → Colors.
 
-Split the single `GUI_COLOR_WEAPONS` into 4 subcategories, matching the MW PC series / HBS BattleTech
-color conventions:
+Record sheets now reuse this palette for standard inventory rows and Mek critical slots, using white-relative
+tints, narrow stripes and the existing black text. The existing print color option controls the feature:
+All enables category bands; Logo Only and B&W omit them. Armor/structure diagrams retain their existing styling.
+MML and Mek record-sheet engine slots share display-only names: type + Fusion + technology base,
+e.g. Standard Fusion (IS), XL Fusion (Clan), Improve XL Fusion (OS). Non-fusion power plants retain their actual
+type rather than being labeled Fusion. Technology follows the engine, not the chassis; raw system identifiers
+and unit-file engine names are unchanged. Standalone TAG uses energy blue; C3/BCS with built-in TAG retains
+the targeting/network category. AMS (including laser AMS) and its ammunition use a separate deep-red category.
+Full-sheet color/B&W, engine-name and existing hit-pip tests pass (19 focused tests including the UI suite).
 
-| Subcategory | Default (configurable) | WeaponType dispatch |
-|---|---|---|
-| `GUI_COLOR_WEAPON_ENERGY` | Cyan-blue `#4FA8D8` | Laser / PPC / Flamer / Plasma Cannon |
-| `GUI_COLOR_WEAPON_BALLISTIC` | Orange-gold `#E89B3F` | AC / Gauss / MG / HVAC |
-| `GUI_COLOR_WEAPON_MISSILE` | Dark red `#C04F4F` | LRM / SRM / MRM / MML / ATM / Narc |
-| `GUI_COLOR_WEAPON_PHYSICAL` | Brown `#8B6B3F` | Sword / Hatchet / TSM / Spikes (rare) |
+### 13.2 Equipment findings and invalid outline (Phase A)
 
-Dispatch logic in `formatCell`: check `WeaponType` subclass or flag. Fallback to generic
-`GUI_COLOR_WEAPONS` if unrecognized (safe for mods / future types).
+- `TestEntity.correctEntityDetailed(StringBuffer, List<ValidationFinding>)` runs the existing validator
+  and adds `ValidationFinding(Mounted<?> target, String message)` at known equipment checks. No text/name
+  matching. Existing verdicts and report text remain unchanged, including canon legality exemptions.
+- MML caches findings by weak mount identity, refreshes them with StatusBar, and repaints the editor.
+- Invalid mounts retain their category colors, receive a separate `#E53935` outline and escaped error
+  tooltip alongside existing equipment information. Sorting/reordered table columns use model indices.
+- Current coverage: Mek allocation/slot count, location restrictions, tech level/intro year, per-misc
+  checks, Artemis/Apollo, PPC capacitors, laser insulators/RISC pulse modules, OS CCS/BCS prerequisites
+  and selected cross-component conflicts. Whole-unit and unattributed aggregate errors stay in the status
+  report. This is an extensible per-equipment API, not complete attribution of every construction rule.
+- Future §12 construction gates must call `reportEquipmentError` with the affected mount(s).
 
-### 13.4 Phase C — Right-click repair suggestions (deferred)
+### 13.3 Phase C — Right-click repair suggestions (deferred)
 
-Invalid cell right-click → context menu: "Missing: HSM — add from Unallocated / move Artemis to same
-location / …". Requires `ValidationFinding` to include `List<RepairAction>`. Deferred until A+B
-played out.
+Still deferred until A+B are validated in the running application. No automatic repair behavior added.
 
-### 13.5 Implementation route
+### 13.4 Remaining acceptance
 
-| Phase | Est. complexity | Blocking |
-|---|---|---|
-| **P0.1** (Phase A fundamental) | Low-Medium | **Blocks §12 P1 playtesting** |
-| P0.2 (Phase B subcolor) | Low | Independent; nice-to-have |
-| (deferred) Phase C | Medium-high | After A+B field-validated |
+mm-data and normal composite compilation/data staging are restored. MML UI tests now pass through Gradle
+with checkstyleMain excluded; existing ForbiddenWords violations remain in BMStructureTab and UnitUtil.
+MM verifier tests have only been run through the standalone JUnit path. Verify drag/drop, removing/replacing equipment,
+multiple editors, light/dark themes, selected rows, scaled fonts and error-clearing behavior in-app.
 
 ---
 
@@ -1730,3 +1755,35 @@ Canon 的 heatsink 规则要求一个 Mek 所有 heatsink 类型一致(coolant l
 | **Clan ER Small 跟 Clan ER Medium 的 heat 边界重新检查** | 需要验证 Clan ER Small (heat 2) 和 Clan ER Medium (heat 5) 是否也是 Clan 的 "物理边界" (类比 Large 的 heat 12), 或者是 "Clan 工艺偶然" | 做 Improve ER Small/Medium heat 校订时 |
 
 ---
+
+### 16.6 2026-12-24 Improve / Improve ER 平衡决议（用户已批准，待实现）
+
+| 武器 | 伤害 | 热量 | 近／中／远／极远射程 | 吨位 | Crit | 额外命中修正 |
+|---|---:|---:|---|---:|---:|---:|
+| Improve Small Laser | 4 | 1 | 1／2／3／4 | 0.5 | 1 | 0 |
+| Improve Medium Laser | 6 | 3 | 3／6／9／12 | 1 | 1 | 0 |
+| Improve Large Laser | 9 | 7 | 5／10／15／20 | 4 | 1 | 0 |
+| Improve ER Small Laser | 5 | 2 | 2／4／6／10 | 0.5 | 1 | 0 |
+| Improve ER Medium Laser | 6 | 5 | 5／11／17／23 | 1 | 1 | 0 |
+| Improve ER Large Laser | 9 | 12 | 8／16／24／32 | 4 | 2 | 0 |
+
+完整推导、当前源码差异、验证边界与后续队列见 [本轮归档](OS_ENERGY_BALANCE_REVIEW_2026-12-24.md)。
+本节优先于 §16 中历史的“heat 1/4 待校订”“物理边界”措辞以及旧快照的普通 Large 5t/2c。
+§16.5 的 Improve ER S/M 热量议题本轮关闭（2/5）；氏族数值是项目参照，不是物理极限证明。
+目标 ER 谱系继续删除 STD S/M、保留 STD L + IMP S/M/L；本轮不改 STD L 数值。
+BV/成本、派生值、代码和实测未完成。下一段进入 Pulse / ER Pulse / EXR Pulse 的阶梯与数值复核，
+首先比较 Medium；助手建议保留基础 -2 并单独审议 EXR -3，尚未获批准。
+
+### 16.7 2026-12-24 中型脉冲三档决议（用户已批准，待实现）
+
+| 武器 | 伤害 | 热量 | 近／中／远／极远射程 | 吨位 | Crit | 命中修正 |
+|---|---:|---:|---|---:|---:|---:|
+| OS ER Medium Pulse | 6 | 4 | 4／8／12／16 | 1.5 | 1 | -2 |
+| OS Improve ER Medium Pulse | 7 | 5 | 4／8／12／16 | 1.5 | 1 | -2 |
+| OS EXR Medium Pulse | 7 | 7 | 5／10／15／21 | 2 | 1 | -1 |
+
+OS ER 与 Clan 普通 Pulse 同级，Improve ER 在基础 OS ER 上增强，EXR 对应 Clan ER Pulse。
+同级不要求逐字段一致，也不要求高档全字段上位。此表优先于 §14、§16.6 下一段描述以及所有中型旧稿。
+基础 ER 少 1 伤换 0.5t；Improve ER 以多 1 热保持轻量并补伤；EXR 以热量换紧凑安装及局部射程。
+本次仅批准 Medium；普通 Improve Medium Pulse 和 S/L 三档待讨论，BV/成本/日期/派生值/代码/实测未完成。
+详见 [决议归档 §7 与交接 §8](OS_ENERGY_BALANCE_REVIEW_2026-12-24.md)。

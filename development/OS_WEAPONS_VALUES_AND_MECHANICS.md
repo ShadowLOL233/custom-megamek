@@ -25,7 +25,7 @@
 
 > ## 📘 改动计划索引 (2026-11-17 起生效)
 >
-> 本文档只记录**当前代码里武器的实际数值与机制**。所有**尚未落地**的改动计划已完全迁移到两份独立文档:
+> 本文档的家族表以**当前源码基线**为准；2026-12-24 批准的 Improve / Improve ER 目标另列独立表，并明确标记未实施。其余尚未落地的计划见：
 >
 > - **`OS_LASER_REWORK_DRAFT.md`** — 完整改动草案 (§12 集束/高能 + §13 UI + §14 Laser Rework + §15 Intro Obsolete)
 > - **`OS_WEAPONS_POST_REWORK_SNAPSHOT.md`** — 假设所有改动落实后的武器机制与数值全貌
@@ -163,7 +163,9 @@ BV 不含 ammo / crit / 爆炸风险。WSC 跟 BV 的排序**不应该脱节**�
 >
 > **IS 复刻** = base Laser / ER Laser 的数值与 IS 同名武器完全一致，差别仅 TechBase = OUTER_SPHERE。
 
-### Base Laser 系（6 件：STD + IMP）
+### Base Laser 系（当前代码：6 件，STD + IMP）
+
+> 本节为源码基线；本轮批准目标见后方独立表，不能将旧 BV 自动沿用到新目标。
 
 | tier | size | 武器 | Intro | TR·SL | dmg | heat | S/M/L/E | t/c | WSC_t | WSC_c | BV | 机制 |
 |---|---|---|:--:|:--:|--:|--:|:--:|:--:|--:|--:|--:|---|
@@ -180,40 +182,39 @@ BV 不含 ammo / crit / 爆炸风险。WSC 跟 BV 的排序**不应该脱节**�
 - **BV/WSC 密度**：9-16 带，是基线武器。
 - **Intro 2805 件会在 §15 Intro Obsolete 批次里加 extinct=2885**。
 
-### ER Laser 系（4 件：STD L + IMP S/M/L — 2026-11-17 决议链 1b+2a+3b → 四续再修订）
+### ER Laser 系（当前代码：6 件，STD + IMP）
 
-**身份标签**（2026-11-17 决议 1b）：
-- **STD ER Large** 是 canon IS ER 舶来技术，2805 同代
-- **Improve ER Small/Medium/Large** 是 **OS 本土 Improve 同期首创**（2900），没有对应 STD tier——OS 本土的 Small/Medium ER 版本直接以 Improve 形态出现（canon IS 的 ER Small/Medium 是 3058 之后才量产，OS 本土技术路线是在 Improve 同期用自己的工程把 ER 推到 Small/Medium 尺寸）
-- 原 "STD tier ER Small/Medium" 删除
-
-**Improve ER Large 中间档修订**（2026-11-17 四续决议，覆盖三续的 10/10 方案）：
-
-三续原方案 10 dmg / 10 heat 违反 Clan heat 12 物理边界 lore 共识（Clan 290 年发展保持 heat 12 不动，意味着"降 heat 的最优解不在武器层，是 DHS 系统级改进"）。四续修订为 **9 dmg / 12 heat** 对齐 Clan ceiling。
-
-**Improve ER Large 新签名**：**"推射程 + 轻量化 + crit-light"**（放弃 heat 优势签名）
-- dmg 9：持平 STD ER Large，不越 Clan 的 10 dmg 天花板
-- heat 12：**对齐 Clan ceiling**（实质是 STD ER Large 的 11 → Improve 回退到 12，叙事为 "OS Improve 工程师发现 heat 11 是 2805 工艺偶然，物理上不该做到；Improve 回归 heat 12 的物理 baseline，把工程投入换到轻量化/射程"）
-- 4t / 2c：-1t -1c vs STD ER Large（轻量化 + crit-light 进步）
-- 射程 8/16/24/32：推 M+2 / L+5 / Ext +4 vs STD（Improve 的核心进步维度）
-- BV ~195：反映 dmg 持平 + 轻量化的综合价值
-
-**Improve ER Small/Medium 维持三续数值**（但 heat 签名跟新 Clan ceiling 原则的 inconsistency 为**未来 session 决议项**，详 PLAN §16.5 搁置项）。
+> 当前六个类仍存在；目标谱系已决定删除 STD S/M，Improve ER 新数值尚未落地。
 
 | tier | size | 武器 | Intro | TR·SL | dmg | heat | S/M/L/E | t/c | WSC_t | WSC_c | BV | 机制 |
 |---|---|---|:--:|:--:|--:|--:|:--:|:--:|--:|--:|--:|---|
+| STD | S | ER Small Laser | 2805/2820/2840 | E·STD | 4 | 2 | 2/4/5/8 | 0.5/1 | 1.5 | 4 | 22 | 比 IS ER 小激光更伤更远 |
+| STD | M | ER Medium Laser | 2805/2820/2840 | E·STD | 6 | 5 | 4/8/12/16 | 1/1 | 3.5 | 8.5 | 70 | 比 IS ER 中激光 +1 伤 |
 | STD | L | ER Large Laser | 2805/2820/2840 | E·STD | 9 | 11 | 7/14/19/28 | 5/3 | 10.5 | 19.5 | 170 | 比 IS ER 大激光 +1 伤、更远 |
-| IMP | S | Improve ER Small Laser | 2900/2930/2960 | E·STD | 5 | **1** | **2/4/6/10** | 0.5/1 | 1.5 | 4 | ~32† | OS 本土首现；低热长 Ext（**heat 1 待 Clan ceiling 原则校订**） |
-| IMP | M | Improve ER Medium Laser | 2900/2930/2960 | E·STD | 6 | **4** | **5/11/17/23** | 1/1 | 3.5 | 8.5 | ~95† | OS 本土首现；低热推射程（**heat 4 待 Clan ceiling 原则校订**） |
-| IMP | L | Improve ER Large Laser | 2900/2930/2960 | E·STD | **9** | **12** | **8/16/24/32** | **4/2** | 10 | 19 | ~195† | **四续修订**：推射程 + 轻量化 + crit-light **4t/2c**；heat 12 对齐 Clan ceiling |
+| IMP | S | Improve ER Small Laser | 2900/2930/2960 | E·STD | 5 | 2 | 2/4/6/8 | 0.5/1 | 1.5 | 4 | 28 | +1 伤 |
+| IMP | M | Improve ER Medium Laser | 2900/2930/2960 | E·STD | 6 | 5 | 5/10/15/20 | 1/1 | 3.5 | 8.5 | 88 | 推射程 |
+| IMP | L | Improve ER Large Laser | 2900/2930/2960 | E·STD | 10 | 12 | 8/15/22/30 | 4/1 | 10 | 19 | 230 | 推射程至 30；**4t / 1 crit 奇瘦** |
 
-† **BV 待 BV calculator 重算**；WSC_t/WSC_c 也待重算
+**ER Laser 系 scaling 观察**：
+- **跨 size**: STD S 0.38 → M 0.58 → L 1.17; IMP S 0.30 → M 0.58 → L 1.00。
+- **ER vs Base** (同 size 同 tier): ER 牺牲 +2-3 heat / +0-0.5t 换 +40-50% 射程 + base +1 伤。**Improve ER Large Laser 4t/1c 极度 crit-efficient**,是家族亮点。
 
-**ER Laser 系 scaling 观察**（四续修订后）：
-- **Improve ER Large vs STD ER Large**：**同 dmg 9** / heat +1 (11 → 12, 回归 Clan baseline) / -1t / **-1c** / 推 Ext +4 — IMP 对 STD Large 是 **"放弃 heat 微优势换 crit/吨/射程进步"** 的工程取舍（符合 §Q3 讨论的 "OS 不越 Clan heat 12 物理边界" 原则）
-- **Improve ER Large vs Clan ER Large (10/12/8-15-25/4t 1c/BV 248)**：dmg -1 / **heat 持平** / 吨持平 / crit +1 (OS 的 crit 还差 Clan 的 1c 一级) / L -1 但 Ext +32 — 定位 "**低于 Clan 一等 dmg 但有 Ext 签名**"（符合 §16.3 "分 tier 突破" 原则，Improve tier 守 Clan ceiling）
-- **Improve ER Large vs IS ER PPC (10/15/7-14-23/7t 3c/BV 229)**：dmg -1 / heat -3 / **吨 -3t / crit -1** / M +2 / L +1 / Ext +9 / BV -34 — 作为 "10-dmg 吨位效率替代" 失效（dmg 掉到 9），退回到 "激光 + PPC 两分天下" 格局
-- **Improve ER vs EXR**（Enhanced tier）：EXR Large 12/10 **dmg +3 vs IMP + heat -2** + 加殉爆 + 大 t/c 代价；两者分别凭 **"Improve = 轻量 + 不越 Clan"** vs **"Enhanced = 殉爆换高伤 + 越 Clan"** 分工
+### Improve / Improve ER — 2026-12-24 已批准目标（不是当前代码）
+
+| 武器 | 伤害 | 热量 | 近／中／远／极远射程 | 吨位 | Crit | 额外命中修正 |
+|---|---:|---:|---|---:|---:|---:|
+| Improve Small Laser | 4 | 1 | 1／2／3／4 | 0.5 | 1 | 0 |
+| Improve Medium Laser | 6 | 3 | 3／6／9／12 | 1 | 1 | 0 |
+| Improve Large Laser | 9 | 7 | 5／10／15／20 | 4 | 1 | 0 |
+| Improve ER Small Laser | 5 | 2 | 2／4／6／10 | 0.5 | 1 | 0 |
+| Improve ER Medium Laser | 6 | 5 | 5／11／17／23 | 1 | 1 | 0 |
+| Improve ER Large Laser | 9 | 12 | 8／16／24／32 | 4 | 2 | 0 |
+
+完整历史覆盖、源码差异与下一段脉冲复核见 [本轮决议归档](OS_ENERGY_BALANCE_REVIEW_2026-12-24.md)。
+普通 Large 为 4t/1c、ER Large 为 4t/2c，分别 9/7 与 9/12；覆盖旧快照普通 Large 的 5t/2c。
+Small/Medium ER 的 heat 2/5 关闭 11 月四续遗留议题；STD ER Large 本轮不调整。
+BV、成本、派生值及实战平衡待复核，旧 BV 或 BV/WSC 比值不构成本轮定价结论。
+氏族热量不作为物理极限定理；Clan ER Large 的极远射程为 37，OS 目标为 32。
 
 ### Heavy Laser 系（6 件：STD + IMP）
 
@@ -261,6 +262,20 @@ BV 不含 ammo / crit / 爆炸风险。WSC 跟 BV 的排序**不应该脱节**�
 - **IMP vs ADV Legacy 对比**: Improve ER Pulse (dmg +1, t 稍重, 保全 −2) **碾压** ADV "Legacy" ER Pulse (dmg −1, t 稍轻, 精度降至 −1)。ADV 行是"设计 ≈ IMP"遗留。
 - **§14 Block B 影响**: OS ER Pulse Large 射程将改为对标 **Clan Large Pulse (6/14/20)**。EXR Pulse Large 新件 (7/15/23) 对标 Clan ER Large Pulse。ADV Legacy 件可能被 §14 EXR Pulse 替代。
 
+### 中型 ER / Improve ER / EXR Pulse — 2026-12-24 已批准目标（非当前代码）
+
+| 武器 | 伤害 | 热量 | 近／中／远／极远射程 | 吨位 | Crit | 命中修正 |
+|---|---:|---:|---|---:|---:|---:|
+| OS ER Medium Pulse | 6 | 4 | 4／8／12／16 | 1.5 | 1 | -2 |
+| OS Improve ER Medium Pulse | 7 | 5 | 4／8／12／16 | 1.5 | 1 | -2 |
+| OS EXR Medium Pulse | 7 | 7 | 5／10／15／21 | 2 | 1 | -1 |
+
+上方家族表仍为源码基线；本表是最新设计目标，仅覆盖三件 Medium。
+ER 与 Clan 普通 Pulse 同级，EXR 与 Clan ER Pulse 同级；通过轻量/紧凑安装与热效率交换形成 OS 区别。
+EXR Medium 的 -1 已确定，不沿用旧 -3；Small/Large 仍待讨论。
+普通 Improve Medium Pulse 必须重审，避免被新 ER 完全替代。BV/成本、日期、派生值和代码尚未更新。
+完整装配分析与实现差异见 [决议归档 §7](OS_ENERGY_BALANCE_REVIEW_2026-12-24.md)。
+
 ### Heavy Pulse Laser 系（6 件：IMP + ADV Legacy; 待 §14 加双发机制）
 
 | tier | size | 武器 | Intro | TR·SL | dmg | heat | S/M/L/E | t/c | WSC_t | WSC_c | BV | 机制 |
@@ -302,7 +317,7 @@ BV 不含 ammo / crit / 爆炸风险。WSC 跟 BV 的排序**不应该脱节**�
 **Enhanced ER Laser 系观察**：
 - **OS 独有**：无 canon 对应件,是 OS 技术成熟期 "ER + 精度 −1" 升级线。
 - **t/dmg** (−1 调整 ×1.20): S 0.33 → M 0.42 → L 0.87。Large 偏贵但差距可接受。
-- **跟 §14 EXR 的关系**: §14 新 EXR Laser (dmg +1 + 更远 + 2× 吨位 / 3× crit 代价) 与本家族**并存**,不替代。**Enhanced ER = "轻量化 ER"**,**EXR = "重装化 ER"**。
+- **跟 §14 EXR 的关系**：11-17 再续已改为 Enhanced ER 重命名并重定位为 EXR，覆盖早期“并存”说法；当前代码尚未实施。
 
 ### Enhanced ER Pulse Laser 系（3 件，OS 独有，ENH tier）
 
