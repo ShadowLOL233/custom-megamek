@@ -1,0 +1,200 @@
+{
+  "date": "2026-12-27",
+  "source_folder": "Battletech正史设定PDF文档",
+  "file_count": 38,
+  "total_bytes": 1428010979,
+  "unique_objects": 36,
+  "unique_bytes": 1326627322,
+  "files": [
+    {
+      "path": "Battletech Historical Operation Klondike.pdf",
+      "bytes": 67012067,
+      "sha256": "e8620a6bd8709b4581762f62d93cdf1e42b2a7d7423eb3193de3f5a727b7ad9c"
+    },
+    {
+      "path": "BattleTech IlKhans Eyes Only.pdf",
+      "bytes": 51985084,
+      "sha256": "a22c29d5dce26fb81c1f6d420235344ea28a42a4ce15b7ba0058eaec64df386b"
+    },
+    {
+      "path": "BattleTech Tactical Operations Advanced Units & Equipment.pdf",
+      "bytes": 82910687,
+      "sha256": "2998612d1049b8c9f09b155235fb5249366ab548b3a0a5e172be8d72210fa0d6"
+    },
+    {
+      "path": "BattleTech TRO Clan Invasion.pdf",
+      "bytes": 11781072,
+      "sha256": "2dfcf9950043e3bb95198735b9d7362aecbbe35bd1cf4efd7be931fd6318bbe8"
+    },
+    {
+      "path": "BattleTech TRO Dark Age.pdf",
+      "bytes": 30308075,
+      "sha256": "73367a2f089f94a072d21bf83966d09e5e58f06d1f99c22e02bf937e3567563d"
+    },
+    {
+      "path": "BattleTech TRO IlClan Era.pdf",
+      "bytes": 61611973,
+      "sha256": "77bf05d8ade2e1ab2fd70b3494de075e27f01d59dcb747a70a45ca97e98c5371"
+    },
+    {
+      "path": "BattleTech TRO Jihad.pdf",
+      "bytes": 18472970,
+      "sha256": "613e0f3b8d71180a5fe1bca9303aa1c7d09567544c25e3942ac691216e37adee"
+    },
+    {
+      "path": "BattleTech XTRO 1945.pdf",
+      "bytes": 26699028,
+      "sha256": "94ca37f372769d7c2ec064aa682ed8643a3b1025624166784d54437b50ed70d8"
+    },
+    {
+      "path": "BattleTech XTRO Royal Fantasy.pdf",
+      "bytes": 14542656,
+      "sha256": "7777bf7cef7ccba4f07b776a677b0334ae0e36945edd47db7de105ea4b973102"
+    },
+    {
+      "path": "Battletech——Campagin Operations.pdf",
+      "bytes": 20053735,
+      "sha256": "458388c12d4680fe2c0b9fa9fc322fd4def20b8742d1f2c4799eadd401373e6e"
+    },
+    {
+      "path": "Battletech——Star League.pdf",
+      "bytes": 57388077,
+      "sha256": "559d0f546ea271ee57373fb997291ad2ed54c84cb5bb863de51b24c9dc4fbfd4"
+    },
+    {
+      "path": "BattleTech——Strategic Operations.pdf",
+      "bytes": 19272227,
+      "sha256": "d9ae54e43f9c04486c535d32163d4707e16bcd42ccaf1c26615c143a18dc8d14"
+    },
+    {
+      "path": "BattleTech——Tactical Operations.pdf",
+      "bytes": 82910687,
+      "sha256": "2998612d1049b8c9f09b155235fb5249366ab548b3a0a5e172be8d72210fa0d6"
+    },
+    {
+      "path": "Battletech——Tech Manual.pdf",
+      "bytes": 22409903,
+      "sha256": "2e6fb0fb028fff1d24b048971f4a0b295dec0bc2ca298595af81a1a2eba0c2ef"
+    },
+    {
+      "path": "CAT35302_JHS3072.pdf",
+      "bytes": 12011754,
+      "sha256": "44cdf9895653a81e3292f3c0f1bcbfc02999d1e3336f7d9b2ea7961efaa413ae"
+    },
+    {
+      "path": "CAT35304_JHS3076.pdf",
+      "bytes": 6678864,
+      "sha256": "05ea189cc3cb08d106ca60aaf97f65b65858c1b833a95dd3a4df47ae0a775f07"
+    },
+    {
+      "path": "CAT35307_Jihad_Final_Reckoning.pdf",
+      "bytes": 23738466,
+      "sha256": "146015aa2f99aae4e5ba53907675d895e74b520f6e7dd4fb8c77c8a775f33fdd"
+    },
+    {
+      "path": "E-CAT35410_BattleTech Battle of Tukayyid 3rd Printing.pdf",
+      "bytes": 54438074,
+      "sha256": "b10bebdf28d321510704e28356ad83237a97e09c5838a60766fec36bf26e9200"
+    },
+    {
+      "path": "E-CAT35900_BattleTech_Shattered_Fortress.pdf",
+      "bytes": 42068554,
+      "sha256": "8cea67a2f4b4a60143589565ce53d9c2b07f343bc8f97bedfb3db64f791184b6"
+    },
+    {
+      "path": "E-CAT35902_BattleTech Tamar Rising.pdf",
+      "bytes": 82258203,
+      "sha256": "99918e52cd941455d17ea16726f57aa14b1950df1f426d979ca3cb004c7afb75"
+    },
+    {
+      "path": "E-CAT35903_BattleTech_Empire_Alone_10-24.pdf",
+      "bytes": 49004776,
+      "sha256": "952da2f70e221c5eb611f358a1aa93b89e3b35241dd9cbf8f9046654c617225c"
+    },
+    {
+      "path": "E-CAT35904_BattleTech Dominions Divided.pdf",
+      "bytes": 87665546,
+      "sha256": "5c403123554c5fe7011d725387834291da0c04dd8de793d6da5c281918dd55f9"
+    },
+    {
+      "path": "E-CAT35905_BattleTech IlKhans Eyes Only MAP.pdf",
+      "bytes": 806665,
+      "sha256": "42862f7a676221dde39f7ff99343e3c1b3b896bde7a7b4e7e5879c088e98c6a2"
+    },
+    {
+      "path": "Field Manual XTRO——ComStar.pdf",
+      "bytes": 8705002,
+      "sha256": "ce4969141ed22951a998cd1fc46cca5916add3af53aa0be298eac9ac2cdb473e"
+    },
+    {
+      "path": "Field Manual——3085.pdf",
+      "bytes": 52569895,
+      "sha256": "907183e27d10247103e3d6b4ea1c2054d850d7952e108e8ff6ed6ffd2c3d182c"
+    },
+    {
+      "path": "Field Manual——Capellan Confederation.pdf",
+      "bytes": 45924974,
+      "sha256": "993f8cf2528784c34e4228f2dacce6be2b93f9cf81b29fbee52536fadab4fefc"
+    },
+    {
+      "path": "Field Manual——Comstar.pdf",
+      "bytes": 51457430,
+      "sha256": "534f9752f574c56469863aa5916ee252e1d22dfbdaf811c30e3b11ee331ed6f3"
+    },
+    {
+      "path": "Field Manual——Crusader Clans.pdf",
+      "bytes": 16091271,
+      "sha256": "34e6348cba330fefd30e8a9eab1c8b7ecca954d1dbee17f4fd2723e2d7c55397"
+    },
+    {
+      "path": "Field Manual——Draconis Combine.pdf",
+      "bytes": 47615739,
+      "sha256": "6a44fb1457eb25241063c4ac2740dd8cd342b27b8ad3c39e4729a45fa1ba5d5a"
+    },
+    {
+      "path": "Field Manual——Federated Suns.pdf",
+      "bytes": 50648943,
+      "sha256": "78ce496e7de2b4ea93c1cba90ea5fa3b04c52404a47511b2a52e4eb761c8e25f"
+    },
+    {
+      "path": "Field Manual——Free Worlds League.pdf",
+      "bytes": 45784123,
+      "sha256": "8409eb273a852af436aff2296848ad2d97d2bb5b62063024ae5658b83922647f"
+    },
+    {
+      "path": "Field Manual——Lyran Alliance.pdf",
+      "bytes": 20206659,
+      "sha256": "f4a624ba035d0f4be5e9491eacd1e94c83510fd58ddd6659b91b2d90ccb460bd"
+    },
+    {
+      "path": "Field Manual——Mercenary.pdf",
+      "bytes": 8435793,
+      "sha256": "0685eefa3da944158a53e15fb796c6c388fe40e9f1221ab66524d34b40687519"
+    },
+    {
+      "path": "Field Manual——SLDF.pdf",
+      "bytes": 33883907,
+      "sha256": "176760917eb537bcaec6a80efc9c10bad6d15f8c0f2244f36a03aadf8ded6328"
+    },
+    {
+      "path": "Field Manual——Warden Clans.pdf",
+      "bytes": 44967562,
+      "sha256": "f130d0e6fe4167b560533b683ea5158d108df1af3d5141777e6aebcb8df01a36"
+    },
+    {
+      "path": "Jihad Hotspots---Terra.pdf",
+      "bytes": 12092451,
+      "sha256": "273e5a55d7ece0589bc65bfcebdfad9d093e02637498955161da9be10eeec83b"
+    },
+    {
+      "path": "Technical Readout Jihad.pdf",
+      "bytes": 18472970,
+      "sha256": "613e0f3b8d71180a5fe1bca9303aa1c7d09567544c25e3942ac691216e37adee"
+    },
+    {
+      "path": "Total Warfare.pdf",
+      "bytes": 45125117,
+      "sha256": "13d56cfb727f134095b0184e49153c072b425f7a4c248a266dca826d2b785908"
+    }
+  ]
+}
